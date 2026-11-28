@@ -1,13 +1,48 @@
+
+const sampleConfigs = {
+    Piano:{
+      baseUrl: 'https://tonejs.' + 'github.io/audio/salamander/',
+    },
+    Bass:{
+        baseUrl: 'https://nbrosowsky.' + 'github.io/tonejs-instruments/samples/bass-electric/',
+        
+    }
+   
+};
+
+const pageTitle = document.getElementById("sequencer-title")?.textContent.trim(); // Get the title of the page
+const activeName = pageTitle?.includes("Piano") ? "Piano" : pageTitle?.includes("Bass") ? "Bass" : null;
+
+const config =  sampleConfigs[activeName]; // Get the configuration for the current instrument
+if (!config) {
+    throw new Error(`No sample configuration found for instrument: ${instru.instruName}`);
+}
+
 //initialize the Tone.js piano sampler
 const instruSample = new Tone.Sampler({
     urls: instru.sample,
-    release:1.2, // Adjust the release time for a more natural sound
-    baseUrl: 'https://tonejs.' + 'github.io/audio/salamander/',
+    release:activeName === "Bass" ? 0.4 : 1.2, // Adjust the release time for a more natural sound
+    baseUrl: config.baseUrl,
+
     onload: () => {
         isLoaded = true; // Set the flag to true when the sampler is loaded
         console.log(`${instru.instruName} loaded successfully`);
     }
-}).toDestination();
+});
+
+if(activeName === "Bass"){
+    const bassFilter = new Tone.Filter({
+        type: "lowpass",
+        frequency: 600, // Adjust the cutoff frequency for a warmer sound
+        rolloff: -24, // Adjust the rolloff for a smoother transition
+
+    }).toDestination();
+    instruSample.connect(bassFilter); // Connect the bass sampler to the filter
+}
+else{
+    instruSample.toDestination(); // Connect the piano sampler directly to the destination
+}
+
 
 //volume slider mapping
 function UpdateVolume() {
@@ -22,7 +57,8 @@ volumeInput.addEventListener('input', UpdateVolume);
 UpdateVolume(); // Initialize volume on page load
 
 //BPM Mapping
-Tone.getTransport().bpm.value = proj.bpm; // Set the initial BPM to the saved bpm
+const loadedProj = project.load();
+Tone.getTransport().bpm.value = loadedProj?.bpm || 60; // Set the initial BPM to the saved bpm
 
 const loop = new Tone.Loop((time) => {
 
