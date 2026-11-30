@@ -1,4 +1,5 @@
 
+
 const sampleConfigs = {
     Piano:{
       baseUrl: 'https://tonejs.' + 'github.io/audio/salamander/',
@@ -6,43 +7,60 @@ const sampleConfigs = {
     Bass:{
         baseUrl: 'https://nbrosowsky.' + 'github.io/tonejs-instruments/samples/bass-electric/',
         
+    },
+
+    Drums:{
+        baseUrl:  'https://tonejs.' + 'github.io/audio/drum-samples/acoustic-kit/',
     }
+
    
 };
 
 const pageTitle = document.getElementById("sequencer-title")?.textContent.trim(); // Get the title of the page
-const activeName = pageTitle?.includes("Piano") ? "Piano" : pageTitle?.includes("Bass") ? "Bass" : null;
+const activeName = pageTitle?.includes("Piano") ? "Piano" : pageTitle?.includes("Bass") ? "Bass" : pageTitle?.includes("Drums") ? "Drums" : null;
 
 const config =  sampleConfigs[activeName]; // Get the configuration for the current instrument
 if (!config) {
     throw new Error(`No sample configuration found for instrument: ${instru.instruName}`);
 }
+let instruSample; // Declare instruSample in the outer scope
 
-//initialize the Tone.js piano sampler
-const instruSample = new Tone.Sampler({
-    urls: instru.sample,
-    release:activeName === "Bass" ? 0.4 : 1.2, // Adjust the release time for a more natural sound
-    baseUrl: config.baseUrl,
-
-    onload: () => {
-        isLoaded = true; // Set the flag to true when the sampler is loaded
-        console.log(`${instru.instruName} loaded successfully`);
-    }
-});
-
-if(activeName === "Bass"){
-    const bassFilter = new Tone.Filter({
-        type: "lowpass",
-        frequency: 600, // Adjust the cutoff frequency for a warmer sound
-        rolloff: -24, // Adjust the rolloff for a smoother transition
-
+if (activeName === "Drums") {
+    instruSample = new Tone.Players({
+        urls: instru.sample,
+        baseUrl: config.baseUrl,
+        onload: () => {
+            isLoaded = true;
+            console.log(`${instru.instruName} loaded successfully`);
+        }
     }).toDestination();
-    instruSample.connect(bassFilter); // Connect the bass sampler to the filter
-}
-else{
-    instruSample.toDestination(); // Connect the piano sampler directly to the destination
-}
+    
+} else {
+    //initialize the Tone.js piano sampler
+    const instruSample = new Tone.Sampler({
+        urls: instru.sample,
+        release:activeName === "Bass" ? 0.4 : 1.2, // Adjust the release time for a more natural sound
+        baseUrl: config.baseUrl,
 
+        onload: () => {
+            isLoaded = true; // Set the flag to true when the sampler is loaded
+            console.log(`${instru.instruName} loaded successfully`);
+        }
+    });
+
+    if(activeName === "Bass"){
+      const bassFilter = new Tone.Filter({
+           type: "lowpass",
+          frequency: 600, // Adjust the cutoff frequency for a warmer sound
+          rolloff: -24, // Adjust the rolloff for a smoother transition
+
+         }).toDestination();
+        instruSample.connect(bassFilter); // Connect the bass sampler to the filter
+    }
+    else{
+        instruSample.toDestination(); // Connect the piano sampler directly to the destination
+    }
+}
 
 //volume slider mapping
 function UpdateVolume() {
@@ -72,8 +90,14 @@ const loop = new Tone.Loop((time) => {
     });
 
     if (activeNotes.length > 0 && isLoaded) {
-        instruSample.triggerAttackRelease(activeNotes, '8n', time); // Play all active notes at the current step
+        if (activeName === "Drums") {
+            activeNotes.forEach(note => {
+                instruSample.player(note).start(time); // Play each drum sound at the current step
+            });
+        } else {
+         instruSample.triggerAttackRelease(activeNotes, '8n', time); // Play all active notes at the current step
     }
+}
 
     currentStep = (currentStep + 1) % col; // Move to the next step, wrapping around
 }, '4n'); // Set the loop interval to quarter note
