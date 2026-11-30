@@ -21,12 +21,18 @@ grid.style. gridTemplateRows= `repeat(${row}, minmax(0, 1fr))`;
 labelsColumn.style.setProperty('--col',row);
 
 let generatedNotes=[];
-
-for(let i=0; i<row; i++){
-    const noteIndex=i%12;
-    const octaveOffset=Math.floor(i/12);
-    const currentOctave= 4+ octaveOffset;
-    generatedNotes.push(`${scaleNotes[noteIndex]}${currentOctave}`);
+const titleName=document.getElementById("sequencer-title").textContent.trim();
+if (titleName === "Drums") {
+    generatedNotes = scaleNotes; // For drums, use the provided scale notes directly
+} else {
+    const startOctave=titleName === "Bass" ? 1 : 4; // if the instrument is Bass, start from octave 2, otherwise start from octave 4
+    const notesPerOctave= scaleNotes.length; // Number of notes in the scale
+    for(let i=0; i<row; i++){
+        const noteIndex=i % notesPerOctave;
+        const octaveOffset=Math.floor(i/notesPerOctave);
+        const currentOctave= startOctave + octaveOffset;
+        generatedNotes.push(`${scaleNotes[noteIndex]}${currentOctave}`);
+    }
 }
 
 generatedNotes.reverse(); /*so that the highest note is at the top*/
@@ -53,9 +59,13 @@ for(let r = 0; r < row; r++) {
              cell.classList.toggle('active');
 
              if (cell.classList.contains('active') && isLoaded) {
-                instruSample.triggerAttackRelease(generatedNotes[r], '8n');// Play the note when the cell is activated
+                if (titleName === "Drums") {
+                    instruSample.player(generatedNotes[r]).start(); // Play the drum sound when the cell is activated
+                } else {
+                    instruSample.triggerAttackRelease(generatedNotes[r], '8n');// Play the note when the cell is activated
+                  }
              }
-     });
+        });
 
         cell.style.gridRow = `${r+1}`;
         cell.style.gridColumn = `${c+1}`;
