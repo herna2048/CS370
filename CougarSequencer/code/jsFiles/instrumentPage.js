@@ -73,13 +73,13 @@ const drums = new instrument(
     7, 
     24,
     {
-    'Bass Drum': 'C4.mp3',
-    'Snare': 'Ds4.mp3',
-    'Floor Toms': 'Fs4.mp3',
-    'Tom-Tom': 'A4.mp3',
-    'Ride': 'C5.mp3',
-    'Hi-Hat': 'Ds5.mp3',
-    'Crash': 'Fs5.mp3',
+    'Bass Drum': 'kick.mp3',
+    'Snare': 'snare.mp3',
+    'Floor Toms': 'tom3.mp3',
+    'Tom-Tom': 'tom2.mp3',
+    'Ride': 'hihat.mp3',
+    'Hi-Hat': 'hihat.mp3',
+    'Crash': 'hihat.mp3',
     },
     pN
 );
