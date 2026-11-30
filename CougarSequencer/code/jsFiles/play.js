@@ -30,10 +30,43 @@ if (activeName === "Drums") {
         urls: instru.sample,
         baseUrl: config.baseUrl,
         onload: () => {
+            const ridePlayer = instruSample.player('Ride');
+            ridePlayer.playbackRate=0.85;
+            const rideFilter =new Tone.Filter({
+                type: "bandpass", 
+                frequency: 3500, 
+                Q: 1.5 
+            }).toDestination();
+            ridePlayer.connect(rideFilter);
+
+            const crashPlayer = instruSample.player("Crash");
+            crashPlayer.playbackRate = 0.65;
+            
+            const crashFilter = new Tone.Filter({
+                type: "lowpass",
+                frequency: 8000,
+                Q: 2.5  
+            });
+
+            const crashDistortion= new Tone.Distortion({
+                distortion: 0.6,
+                wet:0.7
+            }).toDestination();
+
+            crashPlayer.chain(crashFilter, crashDistortion);
+
+            ["Bass Drum", "Hi-Hat", "Snare", "Floor Toms", "Tom-Tom"].forEach(drum =>{
+
+                if(instruSample.has(drum)) {
+
+                    instruSample.player(drum).toDestination();
+                }
+           });
+        
             isLoaded = true;
             console.log(`${instru.instruName} loaded successfully`);
         }
-    }).toDestination();
+    });
     
 } else {
     //initialize the Tone.js piano sampler
