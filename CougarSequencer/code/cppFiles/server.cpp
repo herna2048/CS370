@@ -12,7 +12,7 @@
 #include "../hFiles/account/register.h"
 #include "../hFiles/account/login.h"
 #include "../hFiles/account/openProject.h"
-// #include "../hFiles/account/saveProject.h"
+#include "../hFiles/account/saveProject.h"
 
 using namespace std;
 
@@ -139,29 +139,38 @@ CROW_ROUTE(app, "/api/openProject").methods(crow::HTTPMethod::POST)
     out["openProject"] = openProject(p, conn);
     out["bpm"] = p.getBpm();
     out["grids"] = p.getGrid();
+    out["id"] = p.getId();
 
     crow::response res(out.dump());
     res.add_header("Content-Type", "application/json");
     return res;
 });
 
-// // the POST for when you request to submit data for the database for the specific song
-// CROW_ROUTE(app, "/api/saveProject").methods(crow::HTTPMethod::POST)
-// ([&conn](const crow::request& req) {
-//     auto body = crow::json::load(req.body);
-//     // check to see if there is a body and it contains what we had sent over in the js
-//     if (!body || !body.has("/*temp parameter*/") || !body.has("/*temp parameter*/")) {
-//         return crow::response(400, "{\"error\": \"Missing name field\"}");
-//     }
+// the POST for when you request to submit data for the database for the specific song
+CROW_ROUTE(app, "/api/saveProject").methods(crow::HTTPMethod::POST)
+([&conn, &u](const crow::request& req) {
+    auto body = json::parse(req.body);
 
-//     crow::json::wvalue res;
-//     // Call function defined in saveProject.cpp
-//     res["saveProject"] = saveProject(/*temp parameter*/, conn);
+    // check to see if there is a body and it contains what we had sent over in the js
+    if (body.empty()) {
+        return crow::response(400, "{\"error\": \"Missing song name field\"}");
+    }
 
-//     crow::response response(res);
-//     response.set_header("Content-Type", "application/json");
-//     return response;
-// });
+    project p(u, body["song_name"]);
+    p.setBpm(body["bpm"]);
+    p.setGrid(body["grid"]);
+    p.setId(body["id"]);
+  
+    // Call the specific Postgres and CPP JSON
+    crow::json::wvalue res;
+
+    // Call function defined in saveProject.cpp
+    res["saveProject"] = saveProject(p, conn);
+
+    crow::response response(res);
+    response.set_header("Content-Type", "application/json");
+    return response;
+});
 
     app.port(18080).run();
 

@@ -1,10 +1,14 @@
 class project {
+    id = 1;
+    song_name = "Song 1";
     bpm = 60;
     grid = [];
 
-    constructor(b = 60, json) {
+    constructor(b = 60, json, s = "Song 1", i = 1) {
         this.bpm = b;
         this.grid = typeof json === "string" ? JSON.parse(json) : json;
+        this.song_name = s;
+        this.id = i;
     }
 
     save() {
@@ -79,6 +83,7 @@ class Grid {
 }
 
 class instrument {
+    notes = []
 
     constructor(iN, v, sN, r, c, s, json) {
         this.instruName = iN;
@@ -116,6 +121,14 @@ class instrument {
             i.sample,
             i.notes);
     }  
+
+    set notes(n) {
+        this.notes = n;
+    }
+
+    get notes() {
+        return this.notes;
+    }
 
     static clear(name) {
         sessionStorage.removeItem(`${name}`);

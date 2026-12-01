@@ -46,17 +46,37 @@ generatedNotes.forEach(noteName=> {
 /*This is a 24 x 24 matrix grid that will store references*/
 const columns=Array.from({length:col }, () => []); 
 
+const cellGrid = {};
+
 for(let r = 0; r < row; r++) {
+    cellGrid[r] = {};
     for(let c = 0; c < col; c++) {
         const cell= document.createElement('div');
+
+        cellGrid[r][c] = cell;
+
         cell.classList.add("cell");
         cell.dataset.row = r;
         cell.dataset.col = c;
         cell.dataset.note = generatedNotes[r]; // Assign the note to the cell's dataset
 
+        if(instru.notes[r+1].includes(c+1)) {
+            cell.classList.toggle('active');
+        }
+
         cell.addEventListener('click',async () => {
              await Tone.start(); // Ensure Tone.js is started before playing sound
              cell.classList.toggle('active');
+
+             if(!instru.notes[r+1].includes(c+1)) {
+                instru.notes[r+1].push(c+1);
+                console.log(instru.notes[r+1]);
+             }
+             else {
+                const i = instru.notes[r+1].indexOf(c+1);
+                instru.notes[r+1].splice(i, 1);
+                console.log(instru.notes[r+1]);
+             }
 
              if (cell.classList.contains('active') && isLoaded) {
                 if (titleName === "Drums") {
@@ -73,3 +93,15 @@ for(let r = 0; r < row; r++) {
         columns[c].push(cell); // Store the cell reference in the corresponding column   
     }   
 }
+
+document.getElementById("clearBtn").addEventListener('click', async () => {
+    for(let r = 0; r < row; r++) {
+        for(let c = 0; c < col; c++) {
+            if(instru.notes[r+1].includes(c+1)) {
+                cellGrid[r][c].classList.toggle('active');
+                const i = instru.notes[r+1].indexOf(c+1);
+                instru.notes[r+1].splice(i, 1);
+             }
+        }   
+    }
+});

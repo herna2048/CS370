@@ -70,7 +70,7 @@ if (activeName === "Drums") {
     
 } else {
     //initialize the Tone.js piano sampler
-    const instruSample = new Tone.Sampler({
+    instruSample = new Tone.Sampler({
         urls: instru.sample,
         release:activeName === "Bass" ? 0.4 : 1.2, // Adjust the release time for a more natural sound
         baseUrl: config.baseUrl,

@@ -1,6 +1,6 @@
 SRC_DIR   := cppFiles
 BUILD_DIR := build
-SRCS      := server.cpp greeter.cpp register.cpp login.cpp dbLogin.cpp openProject.cpp
+SRCS      := server.cpp greeter.cpp register.cpp login.cpp dbLogin.cpp openProject.cpp saveProject.cpp
 OBJS      := $(addprefix $(BUILD_DIR)/, $(SRCS:.cpp=.o))
 DEPS      := $(OBJS:.o=.d)
 TARGET    := server
