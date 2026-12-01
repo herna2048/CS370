@@ -97,12 +97,14 @@ if (activeName === "Drums") {
 
 //volume slider mapping
 function UpdateVolume() {
-    const val=Number(instru.volume);
+    const val=Number(volumeInput.value);
     if(val==0){
         instruSample.volume.value=-Infinity; // Mute the piano
     } else {
         instruSample.volume.value=Tone.gainToDb(val/100); // Convert gain to decibels
     }
+    instru.volume = val;
+    instru.save(instru.instruName);
 }
 volumeInput.addEventListener('input', UpdateVolume);
 UpdateVolume(); // Initialize volume on page load

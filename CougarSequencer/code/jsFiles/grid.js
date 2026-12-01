@@ -9,6 +9,8 @@ const instru = instrument.load(document.getElementById("sequencer-title").innerT
 const col = instru.col;
 const row = instru.row;
 const scaleNotes = instru.scaleNotes;
+volumeInput.value = instru.volume;
+instru.instruName = document.getElementById("sequencer-title").innerText;
 
 grid.style.position = 'relative';
 
@@ -104,4 +106,13 @@ document.getElementById("clearBtn").addEventListener('click', async () => {
              }
         }   
     }
+
+    volumeInput.value = 50;
+    UpdateVolume();
+});
+
+document.getElementById("backBtn").addEventListener('click', async () => {
+    instru.save(instru.instruName);
+
+    history.back();
 });

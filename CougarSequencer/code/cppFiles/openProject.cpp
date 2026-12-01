@@ -36,7 +36,6 @@ string openProject(project& p, pqxx::connection& conn) {
         );
 
         p.setBpm(stoi(bpm[0][0].c_str()));
-        
 
         // project grid
         auto grid = exec_p(txn,

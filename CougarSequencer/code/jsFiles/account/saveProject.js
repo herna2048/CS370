@@ -1,9 +1,12 @@
     // POST function: send a request to the server.cpp 
     document.getElementById("backBtn").addEventListener('click', async () => {
     // make the html values into valid js values
+      const proj = project.load();
+
       const p = instrument.load("Piano");
-      const b = instrument.load("Piano");
-      const d = instrument.load("Piano");
+      const b = instrument.load("Bass");
+      const d = instrument.load("Drums");
+
       pianoGrid.instruProp = `{"volume": ${p.volume}, "notes": ${JSON.stringify(p.notes)}}`;
       bassGrid.instruProp = `{"volume": ${b.volume}, "notes": ${JSON.stringify(b.notes)}}`;
       drumsGrid.instruProp = `{"volume": ${d.volume}, "notes": ${JSON.stringify(d.notes)}}`;
