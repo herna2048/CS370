@@ -43,11 +43,9 @@ string hash_password(const string& password, const string& salt) {
     return iter;
 }
 
-bool verify_password(const string& password, const string& salt, const string& hashed_password) {
-    string hashed_input = hash_password(password, salt);
-    return hashed_input == hashed_password;
 }
 
+/*
 int main() {
     
     string salt = generate_salt();
@@ -63,3 +61,4 @@ int main() {
 
     return 0;
 }
+*/
