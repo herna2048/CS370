@@ -14,10 +14,14 @@ string registerUser(const string& username, const string& password, user& u, pqx
         // to open a connection between the database and server
         pqxx::work txn(conn);
 
+        //generation of unique salt for user & hashing of password
+        string s = generate_salt();
+        string hp = hash_password(password, s);
+        
         // how to do SQL in C++, sending these parameters of what SQL code you want to run and the parameters that you want to insert
         exec_p(txn, 
-        "INSERT INTO users (user_name, pass_word) VALUES ($1, $2)",
-        username, password
+        "INSERT INTO users (user_name, pass_word, salt) VALUES ($1, $2. $3)",
+        username, hp, s
         );
 
         // If it worked - they chose a username that no one else had
