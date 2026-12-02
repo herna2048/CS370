@@ -42,3 +42,35 @@ string registerUser(const string& username, const string& password, int& id, pqx
         return "error";
     }
 }
+//fuction to register with Google register
+string registerGoogleUser(const string& email, const string& googleSub, int& id, pqxx::connection& conn) {
+    try{
+        pqxx::work txn(conn);
+
+        //Check if google account is already registered
+        auto result = exec_p(txn,"SELECT id FROM users WHERE google_sub = $1",googleSub);
+        if (!result.empty()) {
+            return "This Google account is already registered. Please use Log In.";
+        }
+
+        //Check if email is already used in another account
+        result = exec_p(txn, "SELECT id FROM users WHERE user_name = $1", email);
+        if(!result.empty()){
+            return "An account with this email already exists. Please use Log In with that email.";
+        }
+
+        //if not Registered? Then create the account
+        result = exec_p(txn, "INSERT INTO users (user_name, google_sub) VALUES ($1, $2) RETURNING id", email, googleSub);
+
+        id = stoi(result[0][0].c_str());
+
+        txn.commit();
+
+        return "success";
+    }
+    //Handle error and account could not be made, try fails. 
+    catch (const exception& e) {
+        cerr << "[DB ERROR] Google registration failed: " << e.what() << endl;
+        return "error";
+    }
+}

@@ -14,5 +14,5 @@
 
       const data = await response.json();
 
-       window.location.replace("../../htmlFiles/homePage.html");
+       window.location.replace("../../homePage.html");
     });

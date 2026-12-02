@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>CougarSequencer - Register</title>
-  <link rel="icon" type="image/png" href="../../images/Sequencer.png">
+  <link rel="icon" type="image/png" href="../../images/Logo.png">
   <link rel ="stylesheet" href="../../cssFiles/style.css">
 </head>
 <body>
@@ -15,6 +15,7 @@
     <input type="text" class="input" id="username" placeholder="username" /><br>
     <input type="text" class="input" id="password" placeholder="password" /><br>
     <button id="registertBtn" class="sendBtn" type="submit">Send</button>
+    <div id="googleSignUpButton"></div>
   </div>
   <div id="registerOutput" class="registerOutput"></div>
   <a href="login.html" id="href">  <!-- To go to the login.html file via hyperlink -->
@@ -32,6 +33,7 @@
         Back</button>
 
   <!-- To involve the JS code for gathering the data that the user submits via button -->
+   <script src="https://accounts.google.com/gsi/client" async defer></script> <!--google register-->
   <script src="../../jsFiles/account/register.js"></script>
 </body>
 </html>
