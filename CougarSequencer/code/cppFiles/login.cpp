@@ -3,6 +3,7 @@
 #include <string>
 #include "../hFiles/account/login.h"
 #include "helper.hpp"
+#include "../hFiles/account/encrypt.h"
 
 using namespace std;
 

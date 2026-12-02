@@ -24,8 +24,12 @@
 
       const data = await response.json();
     // if the project can save, they can move onto the grid.html, else they are sent the error message and try again
-      if (data.saveProject === "success")
+      if (data.saveProject === "success") {
+        project.load();
+        Grid.clear();
+        instrument.clear();
         window.location.href = "songManager.html";
+      }
       else
-        document.getElementById('temp parameter').innerText = data.saveProject;
+        console.log(data.saveProject);
     });

@@ -13,6 +13,7 @@
 #include "../hFiles/account/login.h"
 #include "../hFiles/account/openProject.h"
 #include "../hFiles/account/saveProject.h"
+#include "../hFiles/account/encrypt.h"
 
 using namespace std;
 
@@ -140,6 +141,8 @@ CROW_ROUTE(app, "/api/openProject").methods(crow::HTTPMethod::POST)
     out["bpm"] = p.getBpm();
     out["grids"] = p.getGrid();
     out["id"] = p.getId();
+
+    cout << p.getUserId();
 
     crow::response res(out.dump());
     res.add_header("Content-Type", "application/json");

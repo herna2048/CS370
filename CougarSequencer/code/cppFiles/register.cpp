@@ -3,6 +3,7 @@
 #include <string>
 #include "../hFiles/account/register.h"
 #include "helper.hpp"
+#include "../hFiles/account/encrypt.h"
 
 using namespace std;
 
@@ -20,7 +21,7 @@ string registerUser(const string& username, const string& password, user& u, pqx
         
         // how to do SQL in C++, sending these parameters of what SQL code you want to run and the parameters that you want to insert
         exec_p(txn, 
-        "INSERT INTO users (user_name, pass_word, salt) VALUES ($1, $2. $3)",
+        "INSERT INTO users (user_name, pass_word, salt) VALUES ($1, $2, $3)",
         username, hp, s
         );
 

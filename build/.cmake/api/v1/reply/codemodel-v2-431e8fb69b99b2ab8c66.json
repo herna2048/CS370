@@ -941,7 +941,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "HangmanSFML::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-HangmanSFML-Debug-eeb450fab3eaaa91de0d.json",
+					"jsonFile" : "target-HangmanSFML-Debug-7d52088cf58f2219d9ed.json",
 					"name" : "HangmanSFML",
 					"projectIndex" : 0
 				},
@@ -1053,7 +1053,7 @@
 				{
 					"directoryIndex" : 10,
 					"id" : "mbedtls::@085c30ee5801d290d8db",
-					"jsonFile" : "target-mbedtls-Debug-804418ff649e4974c2f6.json",
+					"jsonFile" : "target-mbedtls-Debug-db2b50dac27375499e5d.json",
 					"name" : "mbedtls",
 					"projectIndex" : 2
 				},
@@ -1074,7 +1074,7 @@
 				{
 					"directoryIndex" : 18,
 					"id" : "sfml-audio::@a153e5727587c53fce98",
-					"jsonFile" : "target-sfml-audio-Debug-2752c52513b78f731857.json",
+					"jsonFile" : "target-sfml-audio-Debug-8f2c8fb3e6bab3025506.json",
 					"name" : "sfml-audio",
 					"projectIndex" : 1
 				},
@@ -1095,7 +1095,7 @@
 				{
 					"directoryIndex" : 6,
 					"id" : "sfml-network::@d7f79968b2699e7782cb",
-					"jsonFile" : "target-sfml-network-Debug-7b84d056adeb0c259008.json",
+					"jsonFile" : "target-sfml-network-Debug-803819a42771b506e86c.json",
 					"name" : "sfml-network",
 					"projectIndex" : 1
 				},
@@ -1123,14 +1123,14 @@
 				{
 					"directoryIndex" : 24,
 					"id" : "vorbisenc::@692b0ee2b61df6760d20",
-					"jsonFile" : "target-vorbisenc-Debug-03cb6932c44e1aa228b8.json",
+					"jsonFile" : "target-vorbisenc-Debug-1436e00fd1b7a305f1d3.json",
 					"name" : "vorbisenc",
 					"projectIndex" : 9
 				},
 				{
 					"directoryIndex" : 24,
 					"id" : "vorbisfile::@692b0ee2b61df6760d20",
-					"jsonFile" : "target-vorbisfile-Debug-295ffe8fb0dcf1f6a838.json",
+					"jsonFile" : "target-vorbisfile-Debug-106826de70610e558e8c.json",
 					"name" : "vorbisfile",
 					"projectIndex" : 9
 				}

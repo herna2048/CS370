@@ -25,10 +25,38 @@ CREATE TABLE IF NOT EXISTS songs (
 
 -- Users data
 INSERT INTO users (user_name, pass_word, salt) VALUES
-('guestUser',   'NoPassWord', 'sha'),
-('CoolUser1',   'Secretpassword123', 'asd');
+('guestUser', NULL  , NULL),
+('CoolUser1',   '9642689341108583431', 'myErKYf'); -- Secretpassword123
 
 INSERT INTO songs (user_id, song_name, bpm, grid) VALUES
+(1, 'Guest', 60,
+'{
+  "Piano": {
+    "volume": 50,
+    "notes": {
+      "1": [], "2": [], "3": [], "4": [], "5": [], "6": [],
+      "7": [], "8": [], "9": [], "10": [], "11": [], "12": [],
+      "13": [], "14": [], "15": [], "16": [], "17": [], "18": [],
+      "19": [], "20": [], "21": [], "22": [], "23": [], "24": []
+    }
+  },
+  "Bass": {
+    "volume": 50,
+    "notes": {
+      "1": [], "2": [], "3": [], "4": [], "5": [], "6": [],
+      "7": [], "8": [], "9": [], "10": [], "11": [], "12": [],
+      "13": [], "14": [], "15": [], "16": [], "17": [], "18": [],
+      "19": [], "20": [], "21": [], "22": [], "23": [], "24": []
+    }
+  },
+  "Drums": {
+    "volume": 50,
+    "notes": {
+      "1": [], "2": [], "3": [], "4": [], "5": [], "6": [],
+      "7": []
+    }
+  }
+}'::jsonb),
 (2, 'Song 1', 60,
 '{
   "Piano": {
