@@ -1,8 +1,8 @@
 #include <iostream>
 #include <string>
 #include <random> //Random number generator for salt 
-#include <functional> //built in c++ hash function 
-//#include "Timer.cpp" //to test the time it takes to hash
+#include "../hFiles/account/encrypt.h"
+
 using namespace std;
 
 static const string ANUM = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMKNOPQRSTUVEWXYZ";
@@ -41,25 +41,4 @@ string hash_password(const string& password, const string& salt) {
     }
 
     return iter;
-}
-
-bool verify_password(const string& password, const string& salt, const string& hashed_password) {
-    string hashed_input = hash_password(password, salt);
-    return hashed_input == hashed_password;
-}
-
-int main() {
-    
-    string salt = generate_salt();
-    cout << "Salt: " << salt << endl;
-
-    string password = "password123";
-    cout << "Password: " << password << endl;
-
-
-    string hashed_password = hash_password(password, salt);
-
-    cout << "Hashed Password: " << hashed_password << endl;
-
-    return 0;
 }

@@ -11,7 +11,7 @@ using json = nlohmann::json;
 
 string openProject(project& p, pqxx::connection& conn) {
     try {
-        cout << "[DEBUG] Starting insert for project: " << p.getName() << "at user " << p.getUserUsername() << endl;
+        cout << "[DEBUG] Starting select for project: " << p.getName() << ": " << p.getUserId() << " at user " << p.getUserUsername() << endl;
 
         // to open a connection between the database and server
         pqxx::work txn(conn);
@@ -36,7 +36,6 @@ string openProject(project& p, pqxx::connection& conn) {
         );
 
         p.setBpm(stoi(bpm[0][0].c_str()));
-        
 
         // project grid
         auto grid = exec_p(txn,

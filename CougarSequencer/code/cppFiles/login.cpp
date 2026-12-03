@@ -3,6 +3,7 @@
 #include <string>
 #include "../hFiles/account/login.h"
 #include "helper.hpp"
+#include "../hFiles/account/encrypt.h"
 
 using namespace std;
 
@@ -19,12 +20,21 @@ string loginUser(const string& username, const string& password, user& u, pqxx::
         username
         );
 
+        //pulls salt from database
+        auto result2 = exec_p(txn,
+        "SELECT salt FROM users WHERE user_name = $1",
+        username
+        );
+
+        //hashes inputted password
+        string verify = hash_password(password, result2[0][0].c_str());
+
         // check to see if the user name exists
         if (result.empty() or result.size() == 0)
             return "This username is not valid. Please try again.";
 
         // check to see if the password corresponds with the username they selected
-        if (password == result[0][0].c_str()){
+        if (verify == result[0][0].c_str()){
             result = exec_p(txn,
             "SELECT id FROM users WHERE user_name = $1",
             username

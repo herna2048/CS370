@@ -16,6 +16,7 @@ bassGrid.save("Bass");
 const pianoProp = pianoGrid.instruProp;
 const pN = pianoProp.notes;
 const pV = pianoProp.volume;
+
 const piano = new instrument(
     "Piano",
     pV, 
