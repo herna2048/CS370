@@ -21,4 +21,6 @@ string dbLogin() {
         << " connect_timeout=3";
 
     return oss.str();
+
+    // return "postgresql://neondb_owner:npg_VAD7WHke6fCg@ep-tiny-meadow-bfkybjv7-pooler.c-5.us-west-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require";
 }

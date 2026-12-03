@@ -12,17 +12,17 @@ class project {
     }
 
     save() {
-        sessionStorage.setItem('project', JSON.stringify({bpm: this.bpm, grid: this.grid}));
+        sessionStorage.setItem('project', JSON.stringify({bpm: this.bpm, grid: this.grid, song_name: this.song_name, id: this.id}));
     }
 
     static load() {
         const p = JSON.parse(sessionStorage.getItem("project"));
 
         if(p == null) {   
-            return new project(60, []);
+            return new project(60, [], "Guest", 1);
         }
 
-        return new project(p.bpm, p.grid);
+        return new project(p.bpm, p.grid, p.song_name, p.id);
     }
 
     set bpm(b) {
@@ -138,10 +138,12 @@ class instrument {
 class user {
     #id = 1;
     #username = "guestUser";
+    #counter = 1;
 
-    constructor(id, username) {
+    constructor(id, username, counter) {
         this.#id = id;
         this.#username = username;
+        this.#counter = counter;
     }
 
     greet() {
@@ -149,7 +151,7 @@ class user {
     }
 
     save() {
-        sessionStorage.setItem("user", JSON.stringify({id: this.#id, username: this.#username}));
+        sessionStorage.setItem("user", JSON.stringify({id: this.#id, username: this.#username, counter: this.#counter}));
     }
 
     static load() {
@@ -158,9 +160,10 @@ class user {
         if(u == null) {
             u.id = 1;
             u.username = "guestUser";
+            u.counter = 1;
         }
 
-        return new user(u.id, u.username);
+        return new user(u.id, u.username, u.counter);
     }
 
     get id() {
@@ -169,6 +172,10 @@ class user {
 
     get username() {
         return `${this.#username}`;
+    }
+
+    get count() {
+        return `${this.#counter}`;
     }
 
     static clear() {

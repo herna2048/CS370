@@ -10,10 +10,12 @@ class user {
 private:
     int id;
     string username;  
+    int projectCounter;
 public:
-    user(int i, string u) {
+    user(int i, string u, int p) {
         id = i;
-        username = u; 
+        username = u;
+        projectCounter = p; 
     }
 
     int getId() const {
@@ -24,12 +26,20 @@ public:
         return username;
     }
 
+    int getCounter() const {
+        return projectCounter;
+    }
+
     void setId(int i) {
         id = i;
     }
 
     void setUsername(string u) {
         username = u;
+    }
+
+    void setCounter(int p) {
+        projectCounter = p;
     }
 };
 

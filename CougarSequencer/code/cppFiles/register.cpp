@@ -26,12 +26,19 @@ string registerUser(const string& username, const string& password, user& u, pqx
         );
 
         // If it worked - they chose a username that no one else had
-        auto result = exec_p(txn,
+        auto id = exec_p(txn,
         "SELECT id FROM users WHERE user_name = $1",
         username
         );
 
-        u.setId(stoi(result[0][0].c_str()));
+        u.setId(stoi(id[0][0].c_str()));
+
+        auto counter = exec_p(txn,
+        "SELECT counter FROM users WHERE id = $1",
+        u.getId()
+        );
+
+        u.setCounter(stoi(counter[0][0].c_str()));
 
         // commit the insert
         txn.commit();
@@ -42,12 +49,14 @@ string registerUser(const string& username, const string& password, user& u, pqx
         cerr << "[DB WARNING] Unique constraint violation: " << e.what() << endl;
         u.setId(1);
         u.setUsername("guestUser");
+        u.setCounter(1);
         return "This user name is already taken. Please try again";
     }
     catch (const exception& e) { // if something went wrong with what was inserted by the user or other external factor
         cerr << "[DB ERROR] Query failed: " << e.what() << endl;
         u.setId(1);
         u.setUsername("guestUser");
+        u.setCounter(1);
         return "error";
     }
 }

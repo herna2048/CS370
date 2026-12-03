@@ -8,6 +8,7 @@ CREATE TABLE IF NOT EXISTS users (
     user_name TEXT NOT NULL,
     pass_word TEXT,
     salt TEXT,
+    projectCounter INT NOT NULL,
     CONSTRAINT uq_users_user_name UNIQUE (user_name)
 );
 
@@ -24,9 +25,9 @@ CREATE TABLE IF NOT EXISTS songs (
 
 
 -- Users data
-INSERT INTO users (user_name, pass_word, salt) VALUES
-('guestUser', NULL  , NULL),
-('CoolUser1',   '9642689341108583431', 'myErKYf'); -- Secretpassword123
+INSERT INTO users (user_name, pass_word, salt, projectCounter) VALUES
+('guestUser', NULL  , NULL, 1),
+('CoolUser1',   '9642689341108583431', 'myErKYf', 1); -- Secretpassword123
 
 INSERT INTO songs (user_id, song_name, bpm, grid) VALUES
 (1, 'Guest', 60,

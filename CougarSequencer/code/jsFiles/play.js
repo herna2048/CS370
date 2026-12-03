@@ -24,6 +24,9 @@ if (!config) {
     throw new Error(`No sample configuration found for instrument: ${instru.instruName}`);
 }
 let instruSample; // Declare instruSample in the outer scope
+const drumVolume = new Tone.Volume(0).toDestination();
+
+
 
 if (activeName === "Drums") {
     instruSample = new Tone.Players({
@@ -58,7 +61,7 @@ if (activeName === "Drums") {
             ["Bass Drum", "Hi-Hat", "Snare", "Floor Toms", "Tom-Tom"].forEach(drum =>{
 
                 if(instruSample.has(drum)) {
-
+                    
                     instruSample.player(drum).toDestination();
                 }
            });
@@ -99,9 +102,9 @@ if (activeName === "Drums") {
 function UpdateVolume() {
     const val=Number(volumeInput.value);
     if(val==0){
-        instruSample.volume.value=-Infinity; // Mute the piano
+        Tone.getDestination().mute;
     } else {
-        instruSample.volume.value=Tone.gainToDb(val/100); // Convert gain to decibels
+        Tone.getDestination().volume.value=Tone.gainToDb(val/100); // Convert gain to decibels
     }
     instru.volume = val;
     instru.save(instru.instruName);

@@ -13,7 +13,7 @@ document.getElementById('selectSong').addEventListener('click', async () => {
   const data = await response.json();
 // if the project can open, they can move onto the grid.html, else they are sent the error message and try again
   if (data.openProject === "success") {
-    project.load();
+    project.clear();
     Grid.clear();
     instrument.clear();
     const proj = new project(data["bpm"], data.grids, song_name, data.id);

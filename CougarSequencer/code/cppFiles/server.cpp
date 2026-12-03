@@ -11,8 +11,10 @@
 #include "../hFiles/greeter.h"
 #include "../hFiles/account/register.h"
 #include "../hFiles/account/login.h"
+#include "../hFiles/account/createProject.h"
 #include "../hFiles/account/openProject.h"
 #include "../hFiles/account/saveProject.h"
+#include "../hFiles/account/getSongName.h"
 #include "../hFiles/account/encrypt.h"
 
 using namespace std;
@@ -32,7 +34,7 @@ int main() {
 
 // Connect to the PostGreSQL server 
 string connStr = dbLogin();
-user u(1, "guestUser");
+user u(1, "guestUser", 1);
   
 try {
 pqxx::connection conn(connStr);
@@ -55,16 +57,6 @@ CROW_ROUTE(app, "/api/greeter").methods(crow::HTTPMethod::GET)
     res["greeter"] = createGreeting(); // Returns your greeting string
     return crow::response(200, res);
 });
-
-// the get for the userInfo button, when you push it, you send out a request which this function then sends back through res["userInfo"], reads data
-CROW_ROUTE(app, "/api/userInfo").methods(crow::HTTPMethod::GET)
-([&u]() {
-    crow::json::wvalue res;
-
-    res["id"] = u.getId(); // Returns your username
-    res["username"] = u.getUsername(); // Returns your username
-    return crow::response(200, res);
-});
         
 // the POST for when you request to submit data for the database to insert in username and password
 CROW_ROUTE(app, "/api/register").methods(crow::HTTPMethod::POST)
@@ -77,10 +69,13 @@ CROW_ROUTE(app, "/api/register").methods(crow::HTTPMethod::POST)
 
     u.setUsername(body["username"].s());
     u.setId(body["id"].i());
+    u.setCounter(body["count"].i());
 
     crow::json::wvalue res;
     // Call function defined in register.cpp
     res["register"] = registerUser(u.getUsername(), body["password"].s(), u, conn);
+    res["id"] = u.getId();
+    res["count"] =  u.getCounter();
 
     crow::response response(res);
     response.set_header("Content-Type", "application/json");
@@ -98,10 +93,13 @@ CROW_ROUTE(app, "/api/login").methods(crow::HTTPMethod::POST)
 
     u.setUsername(body["username"].s());
     u.setId(body["id"].i());
+    u.setCounter(body["count"].i());
 
     crow::json::wvalue res;
     // Call function defined in login.cpp
     res["login"] = loginUser(u.getUsername(), body["password"].s(), u, conn);
+    res["id"] = u.getId();
+    res["count"] =  u.getCounter();
 
     crow::response response(res);
     response.set_header("Content-Type", "application/json");
@@ -115,10 +113,41 @@ CROW_ROUTE(app, "/api/logOut").methods(crow::HTTPMethod::PUT)
 
     u.setUsername(body["username"].s());
     u.setId(body["id"].i());
+    u.setCounter(body["count"].i());
 
     crow::json::wvalue res;
     res["status"] = "updated";
     return crow::response(200, res);;
+});
+
+// the POST for when you request to submit data for the database to insert in username and password
+CROW_ROUTE(app, "/api/createProject").methods(crow::HTTPMethod::POST)
+([&conn, &u](const crow::request& req) {
+    auto body = crow::json::load(req.body);
+    // check to see if there is a body and it contains what we had sent over in the js
+    if (!body || !body.has("song_name")) {
+        return crow::response(400, "{\"error\": \"Missing name field\"}");
+    }
+
+    project p(u, body["song_name"].s());
+
+    // Call the specific Postgres and CPP JSON
+    nlohmann::json out;
+
+    // Call function defined in saveProject.cpp
+    out["createProject"] = createProject(u, p, conn);
+    if(out["createProject"] == "success") {
+        out["openProject"] = openProject(p, conn);
+        out["bpm"] = p.getBpm();
+        out["grids"] = p.getGrid();
+        out["id"] = p.getId();
+        out["counter"] = u.getCounter();
+    }
+    else out["openProject"] = out["createProject"];
+
+    crow::response res(out.dump());
+    res.add_header("Content-Type", "application/json");
+    return res;
 });
 
 // the POST for when you request the data for the database for the specific song
@@ -142,8 +171,6 @@ CROW_ROUTE(app, "/api/openProject").methods(crow::HTTPMethod::POST)
     out["grids"] = p.getGrid();
     out["id"] = p.getId();
 
-    cout << p.getUserId();
-
     crow::response res(out.dump());
     res.add_header("Content-Type", "application/json");
     return res;
@@ -163,7 +190,7 @@ CROW_ROUTE(app, "/api/saveProject").methods(crow::HTTPMethod::POST)
     p.setBpm(body["bpm"]);
     p.setGrid(body["grid"]);
     p.setId(body["id"]);
-  
+
     // Call the specific Postgres and CPP JSON
     crow::json::wvalue res;
 
@@ -173,6 +200,27 @@ CROW_ROUTE(app, "/api/saveProject").methods(crow::HTTPMethod::POST)
     crow::response response(res);
     response.set_header("Content-Type", "application/json");
     return response;
+});
+
+// the POST for when you request to submit data for the database to select the username to see if it has a corresponding password
+CROW_ROUTE(app, "/api/getSongName").methods(crow::HTTPMethod::POST)
+([&conn, &u](const crow::request& req) {
+    auto body = crow::json::load(req.body);
+    // check to see if there is a body and it contains what we had sent over in the js
+    if (!body || !body.has("id")) {
+        return crow::response(400, "{\"error\": \"Missing name field\"}");
+    }
+    
+    // Call function defined in getSongName.cpp
+    nlohmann::json out;
+    vector<string> names;
+
+    out["getSongName"] = getSongName(body["id"].i(), names, conn);
+    out["songs"] = names;
+
+    crow::response res(out.dump());
+    res.add_header("Content-Type", "application/json");
+    return res;
 });
 
     app.port(18080).run();

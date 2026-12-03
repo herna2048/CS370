@@ -69,7 +69,7 @@ const dN = drumsProp.notes;
 const dV = drumsProp.volume;
 const drums = new instrument(
     "Drums",
-    pV, 
+    dV, 
     ['Bass Drum', 'Snare', 'Floor Toms', 'Tom-Tom', 'Ride', 'Hi-Hat', 'Crash'],
     7, 
     24,
@@ -82,6 +82,6 @@ const drums = new instrument(
     'Hi-Hat': 'hihat.mp3',
     'Crash': 'hihat.mp3',
     },
-    pN
+    dN
 );
 drums.save("Drums");

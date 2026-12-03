@@ -35,12 +35,19 @@ string loginUser(const string& username, const string& password, user& u, pqxx::
 
         // check to see if the password corresponds with the username they selected
         if (verify == result[0][0].c_str()){
-            result = exec_p(txn,
+            auto id = exec_p(txn,
             "SELECT id FROM users WHERE user_name = $1",
             username
             );
 
-            u.setId(stoi(result[0][0].c_str()));
+            u.setId(stoi(id[0][0].c_str()));
+
+            auto counter = exec_p(txn,
+            "SELECT projectCounter FROM users WHERE id = $1",
+            u.getId()
+            );
+
+            u.setCounter(stoi(counter[0][0].c_str()));
 
             return "success"; // If it worked - they choose a username that no one else had
         }
@@ -51,6 +58,7 @@ string loginUser(const string& username, const string& password, user& u, pqxx::
         cerr << "[DB ERROR] Query failed: " << e.what() << endl;
         u.setId(1);
         u.setUsername("guestUser");
+        u.setCounter(1);
         return "There was something wrong with your username or password. Please try again.";
     }
 }
