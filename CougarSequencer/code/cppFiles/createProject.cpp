@@ -56,7 +56,7 @@ string createProject(user& u, project& p, pqxx::connection& conn) {
     } 
     catch (const pqxx::unique_violation& e) { // this is if it wasn't a valid username and it was already taken
         cerr << "[DB WARNING] Unique constraint violation: " << e.what() << endl;
-        return "Error with insertion";
+        return "Please enter a different song name";
     }
     catch (const exception& e) { // if something went wrong with what was inserted by the user or other external factor
         cerr << "[DB ERROR] Query failed: " << e.what() << endl;

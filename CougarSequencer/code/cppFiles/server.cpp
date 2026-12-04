@@ -69,13 +69,13 @@ CROW_ROUTE(app, "/api/register").methods(crow::HTTPMethod::POST)
 
     u.setUsername(body["username"].s());
     u.setId(body["id"].i());
-    u.setCounter(body["count"].i());
+    u.setCounter(body["counter"].i());
 
     crow::json::wvalue res;
     // Call function defined in register.cpp
     res["register"] = registerUser(u.getUsername(), body["password"].s(), u, conn);
     res["id"] = u.getId();
-    res["count"] =  u.getCounter();
+    res["counter"] =  u.getCounter();
 
     crow::response response(res);
     response.set_header("Content-Type", "application/json");
@@ -93,13 +93,13 @@ CROW_ROUTE(app, "/api/login").methods(crow::HTTPMethod::POST)
 
     u.setUsername(body["username"].s());
     u.setId(body["id"].i());
-    u.setCounter(body["count"].i());
+    u.setCounter(body["counter"].i());
 
     crow::json::wvalue res;
     // Call function defined in login.cpp
     res["login"] = loginUser(u.getUsername(), body["password"].s(), u, conn);
     res["id"] = u.getId();
-    res["count"] =  u.getCounter();
+    res["counter"] =  u.getCounter();
 
     crow::response response(res);
     response.set_header("Content-Type", "application/json");
@@ -113,7 +113,7 @@ CROW_ROUTE(app, "/api/logOut").methods(crow::HTTPMethod::PUT)
 
     u.setUsername(body["username"].s());
     u.setId(body["id"].i());
-    u.setCounter(body["count"].i());
+    u.setCounter(body["counter"].i());
 
     crow::json::wvalue res;
     res["status"] = "updated";

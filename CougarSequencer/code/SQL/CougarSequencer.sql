@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS users (
 CREATE TABLE IF NOT EXISTS songs (
     id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     user_id INT NOT NULL REFERENCES users(id),
-    song_name TEXT NOT NULL,
+    song_name TEXT NOT NULL UNIQUE,
     bpm INT NOT NULL,
     grid JSONB NOT NULL
 );
@@ -27,7 +27,8 @@ CREATE TABLE IF NOT EXISTS songs (
 -- Users data
 INSERT INTO users (user_name, pass_word, salt, projectCounter) VALUES
 ('guestUser', NULL  , NULL, 1),
-('CoolUser1',   '9642689341108583431', 'myErKYf', 1); -- Secretpassword123
+('CoolUser1', '9642689341108583431', 'myErKYf', 1); -- Secretpassword123 PC
+-- ('CoolUser1',   '7461940398749750832', 'KPnGYAR', 1); -- Secretpassword123 Mac
 
 INSERT INTO songs (user_id, song_name, bpm, grid) VALUES
 (1, 'Guest', 60,
@@ -58,7 +59,7 @@ INSERT INTO songs (user_id, song_name, bpm, grid) VALUES
     }
   }
 }'::jsonb),
-(2, 'Song 1', 60,
+(2, 'Jingle Bells', 60,
 '{
   "Piano": {
     "volume": 50,

@@ -167,15 +167,19 @@ class user {
     }
 
     get id() {
-        return `${this.#id}`;
+        return this.#id;
     }
 
     get username() {
         return `${this.#username}`;
     }
 
-    get count() {
-        return `${this.#counter}`;
+    get counter() {
+        return this.#counter;
+    }
+
+    set counter(c) {
+        this.#counter = c;
     }
 
     static clear() {

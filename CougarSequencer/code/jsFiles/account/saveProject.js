@@ -33,6 +33,5 @@
         window.location.href = "songManager.html";
       }
       else
-        console.log(proj.id);
         console.log(data.saveProject);
     });

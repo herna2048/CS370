@@ -7,7 +7,7 @@
         <meta charset="UTF-8"> <!--uses this coding standard gor global text usuage-->
         <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--adjusts layout and layotu sizing-->
         <title> CougarSequencer - Song Manager</title>
-        <link rel="icon" type="image/png" href="../../images/Sequencer.png">
+        <link rel="icon" type="image/png" href="../../images/Logo.png">
         <!--this section will be used for customization-->
         <link rel="stylesheet" href="../../cssFiles/style.css">
 
@@ -41,17 +41,27 @@
                 <line x1 ="21" y1="12" x2="9" y2="12"/>
             </svg>    
         </button>
-        <input id="songName" type="text" placeholder="Enter Song Name" style="display: none;">
+        <input id="songTitle" type="text" placeholder="Enter Song Name" style="display: none;">
 
-    <div class = "tool-bar">
-            <!-- create song button -->
-            <button
-            id = "createSong"
-            aria-label = "Create Song Button"
-            title = "Create Song"
-            style="background-color: hsl(110, 86%, 30%);">
-            Create Song + 
-            </button>
+    <!-- The Song Boxes -->
+    <div class = "toolBar" id="toolBar">
+        <!-- create song button -->
+        <button
+        id = "createSong"
+        aria-label = "Create Song Button"
+        title = "Create Song"
+        style="background-color: hsl(110, 86%, 30%);">
+        Create Song + 
+        </button>
+
+        <div class="songBox" id="songBox">
+            <div class="iframe" id="iframe">
+                <div class="sendBtn" id="selectSong"></div>
+                <div class="sendBtn" id="deleteBtn"></div>
+                <div class="imageBtn" id="exportProject"></div>
+            </div>
+
+        </div>
     </div>
 
         <script src="../../jsFiles/getUserinfo.js"></script>

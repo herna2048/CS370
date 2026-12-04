@@ -9,13 +9,13 @@
       const response = await fetch('http://localhost:18080/api/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: username, password: password, id: 1, count: 0})
+        body: JSON.stringify({ username: username, password: password, id: 1, counter: 0})
       });
      
       const data = await response.json();
      // if the user had created a valid user, they can move onto the grid.html, else they are sent the error message and try again
       if (data.register === "success"){
-        const u = new user(data.id, username, data.count);
+        const u = new user(data.id, username, data.counter);
         u.save();
         window.location.replace("../../htmlFiles/account/songManager.html");
       }

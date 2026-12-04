@@ -8,13 +8,13 @@
       const response = await fetch('http://localhost:18080/api/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: username, password: password, id: 1, count: 1})
+        body: JSON.stringify({ username: username, password: password, id: 1, counter: 1})
       });
 
       const data = await response.json();
     // if the user had inputs a valid username and password, they can move onto the grid.html, else they are sent the error message and try again
       if (data.login === "success"){
-        const u = new user(data.id, username, data.count);
+        const u = new user(data.id, username, data.counter);
         u.save();
         window.location.replace("../../htmlFiles/account/songManager.html");
       }
