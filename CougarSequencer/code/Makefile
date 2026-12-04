@@ -3,7 +3,7 @@ BUILD_DIR := build
 SRCS      := server.cpp greeter.cpp register.cpp login.cpp dbLogin.cpp createProject.cpp openProject.cpp saveProject.cpp getSongName.cpp encrypt.cpp
 OBJS      := $(addprefix $(BUILD_DIR)/, $(SRCS:.cpp=.o))
 DEPS      := $(OBJS:.o=.d)
-TARGET    := server
+TARGET    := $(SRC_DIR)/compiled
 
 UNAME := $(shell uname -s)
 
