@@ -13,7 +13,7 @@
   <h3>Please Create a New Username and Password</h3>
   <div class="form-row">
     <input type="text" class="input" id="username" placeholder="username" /><br>
-    <input type="text" class="input" id="password" placeholder="password" /><br>
+    <input type="password" class="input" id="password" placeholder="password" /><br>
     <button id="registertBtn" class="sendBtn" type="submit">Send</button>
     <div id="googleSignUpButton"></div>
   </div>
@@ -33,7 +33,8 @@
         Back</button>
 
   <!-- To involve the JS code for gathering the data that the user submits via button -->
-   <script src="https://accounts.google.com/gsi/client" async defer></script> <!--google register-->
+  <script src="https://accounts.google.com/gsi/client" async defer></script> <!--google register-->
+  <script src="../../jsFiles/getUserinfo.js"></script>
   <script src="../../jsFiles/account/register.js"></script>
 </body>
 </html>

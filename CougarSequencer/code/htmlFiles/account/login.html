@@ -13,7 +13,7 @@
     <h3>Please put in your username and password</h3>
     <div class="form-row">
       <input type="text" class="input" id="username" placeholder="username" /><br>
-      <input type="text" class="input" id="password" placeholder="password" /><br>
+      <input type="password" class="input" id="password" placeholder="password" /><br>
       <button id="loginBtn" class="sendBtn" type="submit">Login</button>
       <div id="googleSignInButton"></div><!--google sign-in button-->
     </div>
@@ -34,6 +34,7 @@
 
   <!-- To involve the JS code for gathering the data that the user submits via button -->
   <script src="https://accounts.google.com/gsi/client" async defer></script><!--google log in-->
+  <script src="../../jsFiles/getUserinfo.js"></script>
   <script src="../../jsFiles/account/login.js"></script>
 </body>
 </html>

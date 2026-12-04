@@ -1,12 +1,13 @@
 #include <pqxx/pqxx>
 #include <iostream>
 #include <string>
-#include "..//hFiles/account/login.h"
+#include "../hFiles/account/login.h"
 #include "helper.hpp"
+#include "../hFiles/account/encrypt.h"
 
 using namespace std;
 
-string loginUser(const string& username, const string& password, int& id, pqxx::connection& conn) {
+string loginUser(const string& username, const string& password, user& u, pqxx::connection& conn) {
     try {
         cout << "[DEBUG] Starting select for user: " << username << endl;
 
@@ -19,18 +20,34 @@ string loginUser(const string& username, const string& password, int& id, pqxx::
         username
         );
 
+        //pulls salt from database
+        auto result2 = exec_p(txn,
+        "SELECT salt FROM users WHERE user_name = $1",
+        username
+        );
+
+        //hashes inputted password
+        string verify = hash_password(password, result2[0][0].c_str());
+
         // check to see if the user name exists
         if (result.empty() or result.size() == 0)
             return "This username is not valid. Please try again.";
 
         // check to see if the password corresponds with the username they selected
-        if (password == result[0][0].c_str()){
-            result = exec_p(txn,
+        if (verify == result[0][0].c_str()){
+            auto id = exec_p(txn,
             "SELECT id FROM users WHERE user_name = $1",
             username
             );
 
-            id = stoi(result[0][0].c_str());
+            u.setId(stoi(id[0][0].c_str()));
+
+            auto counter = exec_p(txn,
+            "SELECT projectCounter FROM users WHERE id = $1",
+            u.getId()
+            );
+
+            u.setCounter(stoi(counter[0][0].c_str()));
 
             return "success"; // If it worked - they choose a username that no one else had
         }
@@ -39,6 +56,9 @@ string loginUser(const string& username, const string& password, int& id, pqxx::
     } 
  catch(const exception& e) { // if something went wrong with what was inserted by the user or other external factor
         cerr << "[DB ERROR] Query failed: " << e.what() << endl;
+        u.setId(1);
+        u.setUsername("guestUser");
+        u.setCounter(1);
         return "There was something wrong with your username or password. Please try again.";
     }
 }
