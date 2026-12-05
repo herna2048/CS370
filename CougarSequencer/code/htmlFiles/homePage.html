@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>CougarSequencer - Welcome</title>
-  <link rel="icon" type="image/png" href="../../images/Logo.png">
+  <link rel="icon" type="image/png" href="../images/Logo.png">
   <link rel ="stylesheet" href="../cssFiles/style.css">
 </head>
 <body class = "welcome-page">
@@ -16,9 +16,9 @@
 
     <!--Main Welcome Section-->
     <main class="welcome-content">
-      <h1>Where Story Meets Song.</h1>
+      <h1 class="page-title">Where Story Meets Song.</h1>
 
-      <p id="greeter">
+      <p class="shared-subtitle" id="greeter"> 
         Every song has a story, let's start writing yours.
       </p>
 
@@ -26,14 +26,14 @@
       <div class ="welcome-buttons">
 
         <button
-          class="create-account-btn"
+          class="primary-btn"
           onclick="window.location.href='account/register.html'"
           type="button">
           Create Account
         </button>
 
         <button
-          class="sign-in-btn"
+          class="secondary-btn"
           onclick="window.location.href='account/login.html'"
           type="button">
           Sign In
@@ -45,7 +45,9 @@
       </a>
 
     </main>
+    <!-- To involve the JS code for gathering the data that the user submits via button -->
+<script src="../jsFiles/greeter.js"></script>
 </body>
 </html>
 <!-- To involve the JS code for gathering the data that the user submits via button -->
-<script src="../jsFiles/greeter.js"></script>
+<!--<script src="../jsFiles/greeter.js"></script>

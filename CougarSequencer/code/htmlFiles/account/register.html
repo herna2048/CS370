@@ -6,23 +6,72 @@
   <link rel="icon" type="image/png" href="../../images/Logo.png">
   <link rel ="stylesheet" href="../../cssFiles/style.css">
 </head>
-<body>
+<body class ="acc-page">
 
 <!-- The register button -->
-<div class="register">
-  <h3>Please Create a New Username and Password</h3>
-  <div class="form-row">
+<main class="acc-container">
+  <!--Left/Main side to Register-->
+  <section class="acc-main">
+
+    <button id="backBtn" class="sendBtn"
+      onclick="window.location.replace('../homePage.html')"
+      type="button"
+      aria-label="Weclome Page Button"
+      title="welcome Page">
+      Back
+    </button>
+
+    <div class="acc-form-container">
+      <div class = "logo">CougarSequencer</div>
+      <h1>Create an Account</h1>
+      <p class = "shared-subtitle">Create a username and password to get started</p>
+
+      <div class = "acc-form">
+        <input type="text" class="input acc-input" id="username" placeholder = "Username">
+        
+        <input type ="password" class="input acc-input" id="password" placeholder = "Password">
+
+        <button id="registertBtn" class="acc-res" type="button">
+          Send
+        </button>
+
+        <div id="registerOutput" class="registerOutput"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sidebar/Right side-->
+  <aside class="acc-sidebar">
+    <div class ="acc-sidebar-content">
+      <h2>Already Have an Account?</h2>
+
+      <p>Use log in to get back to your music projects</p>
+
+      <a href ="login.html" class="acc-navigation-btn">
+        Log In
+      </a>
+    </div>
+  </aside>
+
+</main>
+
+  <!-- To involve the JS code for gathering the data that the user submits via button -->
+  <script src="../../jsFiles/getUserinfo.js"></script>
+  <script src="../../jsFiles/account/register.js"></script>
+</body>
+</html>
+<!--
     <input type="text" class="input" id="username" placeholder="username" /><br>
     <input type="password" class="input" id="password" placeholder="password" /><br>
     <button id="registertBtn" class="sendBtn" type="submit">Send</button>
   </div>
   <div id="registerOutput" class="registerOutput"></div>
-  <a href="login.html" id="href">  <!-- To go to the login.html file via hyperlink -->
+  <a href="login.html" id="href">   To go to the login.html file via hyperlink 
     <h4>If you already have an account</h4>
   </a>
 </div>
 
-<!--This is to go back-->
+This is to go back
 <button id = "backBtn"
         class="sendBtn"
         onclick = "window.location.replace('../homePage.html')"
@@ -31,8 +80,9 @@
         title = "Welcome Page">
         Back</button>
 
-  <!-- To involve the JS code for gathering the data that the user submits via button -->
+   To involve the JS code for gathering the data that the user submits via button 
   <script src="../../jsFiles/getUserinfo.js"></script>
   <script src="../../jsFiles/account/register.js"></script>
 </body>
 </html>
+-->
