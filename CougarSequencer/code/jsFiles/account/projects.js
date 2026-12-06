@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const data = await response.json();
     // if the project can open, they can move onto the grid.html, else they are sent the error message and try again
     if(data.getSongName === "success") {
-        songNames = data.songs;
+        songNames = data.songs;;
 
         for(let i = 0; i < u.counter; i++)
             createSong(i + 1, songNames[i]);
@@ -45,11 +45,19 @@ function createSong(counter, songName) {
     selectButton.title = "Select Song"; //hover text
     selectButton.innerText = "Select";
 
+    selectButton.addEventListener('click', async () => {
+        openProject(songName);
+    });
+
     const deleteButton = document.createElement('button');
     deleteButton.id ="deleteProjectBtn";
     deleteButton.setAttribute("aria-label", "Delete Song Button");
     deleteButton.title = "Delete Song";
     deleteButton.innerText = "Delete";
+
+    deleteButton.addEventListener('click', async () => {
+        deleteProject(songName);
+    });
 
     // This is for export project
     const exportButton = document.createElement('button'); 
@@ -57,6 +65,11 @@ function createSong(counter, songName) {
     exportButton.classList.add("exportProject", "imageBtn");
     exportButton.setAttribute("aria-label", "Export Project");
     exportButton.title = "Export Project";
+
+    exportButton.addEventListener('click', async () => {
+        exportProject(songName);
+    });
+
     // This is for the icon
     const svgNS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(svgNS, "svg");

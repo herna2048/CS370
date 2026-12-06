@@ -96,7 +96,6 @@ CROW_ROUTE(app, "/api/login").methods(crow::HTTPMethod::POST)
 
     u.setUsername(body["username"].s());
     u.setId(body["id"].i());
-    u.setCounter(body["counter"].i());
 
     crow::json::wvalue res;
     // Call function defined in login.cpp

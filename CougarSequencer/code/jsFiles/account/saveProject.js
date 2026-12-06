@@ -15,8 +15,6 @@
                     "Bass": ${JSON.stringify(JSON.parse(bassGrid.instruProp))}, 
                     "Drums": ${JSON.stringify(JSON.parse(drumsGrid.instruProp))}}`;
 
-      console.log(proj);
-
     // connect with the C++ specific function for the POST request and push in the specific parameters
       const response = await fetch('http://localhost:18080/api/saveProject', {
         method: 'PUT',

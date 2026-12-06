@@ -14,12 +14,19 @@ string deleteProject(const string& song_name, user& u, pqxx::connection& conn) {
         // to open a connection between the database and server
         pqxx::work txn(conn);
         
-        pqxx::result r = exec_p(txn,
+        pqxx::result r1 = exec_p(txn,
         "DELETE FROM songs where song_name = $1 AND user_id = $2",
         song_name, u.getId()
         );
 
-        if (r.affected_rows() == 0) return "Save failed: no matching project";
+        pqxx::result r2 = exec_p(txn,
+        "UPDATE users SET projectCounter = $1 WHERE id = $2",
+        (u.getCounter() - 1), u.getId()
+        );
+        
+        if (r1.affected_rows() == 0 || r2.affected_rows() == 0) return "Delete failed: no matching project";
+
+        u.setCounter(u.getCounter() - 1);
 
         txn.commit();
 

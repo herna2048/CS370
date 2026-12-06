@@ -8,7 +8,7 @@
       const response = await fetch('http://localhost:18080/api/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: username, password: password, id: 1, counter: 1})
+        body: JSON.stringify({ username: username, password: password, id: 1})
       });
 
       const data = await response.json();
