@@ -100,8 +100,8 @@
 .btn, .sendBtn {
     cursor: pointer;
     padding: 6px 16px;
-    background-color: white;
-    color: black;
+    background-color: #38BDF8;
+    color: #032B44;
     border: 1px solid #444;
     border-radius: 4px;
     font-size: 1rem;
@@ -109,5 +109,5 @@
 }
 
 .btn:hover, .sendBtn:hover{
-    background-color:#444;
+    background-color:#0E7490;
 }

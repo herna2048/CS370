@@ -1,6 +1,6 @@
 /* General CSS for all html */
 :root {
-            --bg-color: #032B44;
+            --bg-color: #071923;
             --grid-line: #FFFFFF;
             --active-note: #FFFFFF;
         }
@@ -23,8 +23,8 @@
             border: none;
             border-radius: 16px;
 
-            background-color: #164E63;
-            color: white;
+            background-color: #38BDF8;
+            color: #032B44;
             font-size: 15px;
             cursor: pointer;
 
@@ -53,7 +53,7 @@
         }
         
         button:hover{
-            background-color: #38BDF8;
+            background-color: #0E7490;
             color: #032B44;
         }
 
@@ -159,8 +159,6 @@
         /* HOME PAGE */
 
         .welcome-page {
-            background-color: #071923;
-            color: #FFFFFF;
             display: block;
             min-height: 100vh;
             margin: 0;
@@ -261,7 +259,6 @@
             justify-content: center;
             align-items: center;
             position: relative;
-            background: #071923;
             box-sizing: border-box;
             padding: 50px 30px;
         }
@@ -310,14 +307,14 @@
             min-height: 48px;
             border: none;
             border-radius: 7px;
-            background: #164E63;
-            color: #FFFFFF;
+            background: #38BDF8;
+            color: #032B44;
             font-size: 16px;
             cursor: pointer;
         }
 
         .acc-res:hover {
-            background: #0e7490;
+            background: #0E7490;
         }
 
         /*Sidebar/Right side*/
@@ -352,12 +349,13 @@
         .acc-navigation-btn{
             display: inline-block;
             padding: 12px 30px;
-            border: 1px solid #FFFFFF;
+            border: 1px solid #38BDF8;
             border-radius: 7px;
-            color: #FFFFFF;
+            color: #38BDF8;
             text-decoration: none;
         }
 
-        .auth-navigation-btn:hover {
+        .acc-navigation-btn:hover {
             background: #164E63;
+            color:#FFFFFF;
         }

@@ -6,9 +6,47 @@
   <link rel="icon" type="image/png" href="../../images/Logo.png">
   <link rel ="stylesheet" href="../../cssFiles/style.css">
 </head>
-<body>
+<body class = "acc-page">
 
-<!-- The login button -->
+<main class = "acc-container">
+  <!--Left/Main side to Register-->
+  <section class = "acc-main">
+    <button id="backBtn" class="sendBtn"
+      onclick="window.location.replace('../homePage.html')"
+      type="button"
+      aria-label="Weclome Page Button"
+      title="Weclome Page">
+      Back
+    </button>
+
+    <div class = "acc-form-container">
+      <div class = "logo">CougarSequencer</div>
+      <h1>Welcome Back!!!</h1>
+      <p class = "shared-subtitle">Input your username and password so we can get back to making music</p>
+
+      <!--Input Information-->
+      <div class = "acc-form">
+        <input type="text" class="input acc-input" id="username" placeholder="username">
+        <input type="password" class="input acc-input" id="password" placeholder="password">
+        <button id="loginBtn" class="acc-res" type="button">Login</button>
+
+        <!--error response-->
+        <div id="loginOutput" class="loginOutput"></div>
+      </div>
+    </div>
+  </section>
+
+  <!--SideBar/Right side-->
+  <aside class = "acc-sidebar">
+    <div class = "acc-sidebar-content">
+      <h2>Do not have an Account?</h2>
+      <p>Register an account, so we can start your music journey</p>
+      <a href = "register.html" class="acc-navigation-btn">Create Account</a>
+    </div>
+  </aside>
+</main>
+
+<!-- The login button
   <div class="login">
     <h3>Please put in your username and password</h3>
     <div class="form-row">
@@ -17,19 +55,19 @@
       <button id="loginBtn" class="sendBtn" type="submit">Login</button>
     </div>
     <div id="loginOutput" class="loginOutput"></div>
-    <a href="register.html" id="href"> <!-- To go to the register.html file via hyperlink -->
+    <a href="register.html" id="href">  To go to the register.html file via hyperlink
       <h4>If you don't have an account</h4>
     </a>
   </div>
 
-  <!--This is to go back-->
+  This is to go back
   <button id = "backBtn"
           class="sendBtn"
           onclick = "window.location.replace('../homePage.html')"
           type = "button"
           aria-label = "Welcome Page Button"
           title = "Welcome Page">
-          Back</button>
+          Back</button> -->
 
   <!-- To involve the JS code for gathering the data that the user submits via button -->
   <script src="../../jsFiles/getUserinfo.js"></script>
