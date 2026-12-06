@@ -24,7 +24,7 @@ string deleteUser(user& u, pqxx::connection& conn) {
         u.getId()
         );
         
-        if (r1.affected_rows() == 0 || r2.affected_rows() == 0) return "Save failed: no matching project";
+        if (r2.affected_rows() == 0) return "Delete failed: no matching users";
 
         txn.commit();
 
