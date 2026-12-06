@@ -59,51 +59,22 @@ function createSong(counter, songName) {
         deleteProject(songName);
     });
 
-    // This is for export project
-    const exportButton = document.createElement('button'); 
-    exportButton.id = "exportProject";
-    exportButton.classList.add("exportProject", "imageBtn");
-    exportButton.setAttribute("aria-label", "Export Project");
-    exportButton.title = "Export Project";
+    const optionButton = document.createElement('button');
+    optionButton.id = "optionButton"; //sets the ID of selectButton
+    optionButton.setAttribute("aria-label", "Option Button");
+    optionButton.title = "Option Song"; //hover text
+    optionButton.innerText = "...";
 
-    exportButton.addEventListener('click', async () => {
-        exportProject(songName);
+    optionButton.addEventListener('click', async () => {
+        changeSongName(songName);
     });
 
-    // This is for the icon
-    const svgNS = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(svgNS, "svg");
-    svg.setAttribute("width", "24");
-    svg.setAttribute("height", "24",);
-    svg.setAttribute("viewBox", "0 0 24 24");
-    svg.setAttribute("fill", "none");
-    svg.setAttribute("stroke", "currentColor");
-    svg.setAttribute("stroke-width", "2");
-    svg.setAttribute("stroke-linecap", "round");
-    svg.setAttribute("stroke-linejoin", "round");
-
-    const path = document.createElementNS(svgNS, "path");
-    path.setAttribute("d", "M21 15v4a2 2 0 0 1-2 2H5 a2 2 0 0 1-2-2v-4");
-
-    const polyline = document.createElementNS(svgNS, "polyline");
-    polyline.setAttribute("points", "17 8 12 3 7 8");
-
-    const line = document.createElementNS(svgNS, "line");
-    line.setAttribute("x1", "12");
-    line.setAttribute("y1", "15");
-    line.setAttribute("x2", "12");
-    line.setAttribute("y2", "3");
-
-    svg.appendChild(path);
-    svg.appendChild(polyline);
-    svg.appendChild(line);
-
-    exportButton.appendChild(svg);
-    songBox.append(iframe, header,selectButton, deleteButton, exportButton);
+    songBox.append(iframe, header,selectButton, deleteButton, optionButton);
     toolBar.appendChild(songBox);
 }
 
 document.getElementById("createSong").addEventListener('click', async () => {
+    songTitle.placeholder = "Enter Song Name";
     songTitle.style.display="inline-block";
 
     songTitle.addEventListener('keydown', (event) => {

@@ -16,6 +16,7 @@
 #include "../hFiles/account/createProject.h"
 #include "../hFiles/account/openProject.h"
 #include "../hFiles/account/saveProject.h"
+#include "../hFiles/account/changeProject.h"
 #include "../hFiles/account/deleteProject.h"
 #include "../hFiles/account/getSongName.h"
 #include "../hFiles/account/encrypt.h"
@@ -229,6 +230,27 @@ CROW_ROUTE(app, "/api/saveProject").methods(crow::HTTPMethod::PUT)
 
     // Call function defined in saveProject.cpp
     res["saveProject"] = saveProject(p, conn);
+
+    crow::response response(res);
+    response.set_header("Content-Type", "application/json");
+    return response;
+});
+
+// the POST for when you request to submit data for the database for the specific song
+CROW_ROUTE(app, "/api/changeProject").methods(crow::HTTPMethod::PUT)
+([&conn, &u](const crow::request& req) {
+    auto body = crow::json::load(req.body);
+
+    // check to see if there is a body and it contains what we had sent over in the js
+    if (!body || !body.has("song_name") || !body.has("old_song_name")) {
+        return crow::response(400, "{\"error\": \"Missing song name field\"}");
+    }
+
+    // Call the specific Postgres and CPP JSON
+    crow::json::wvalue res;
+
+    // Call function defined in changeProject.cpp
+    res["changeProject"] = changeProject(body["song_name"].s(), body["old_song_name"].s(), u, conn);
 
     crow::response response(res);
     response.set_header("Content-Type", "application/json");

@@ -150,9 +150,3 @@ const bgLoop= new Tone.Loop(time => {
     bgStep=(bgStep + 1) % col; // Increment the background step counter and wrap around at 24
 
 }, '4n'); // Set the loop interval to 4 beats (quarter note)
-
-playBtn.addEventListener('click', () => {
-    if(!bgLoop.state=='started') { // Check if the background loop is not already started
-        bgLoop.start(0); // Start the background loop at time 0
-    }
-});

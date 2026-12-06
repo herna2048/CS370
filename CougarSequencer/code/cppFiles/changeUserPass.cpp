@@ -33,7 +33,7 @@ string changeUserPass(const string& choice, const string& answer, user& u, pqxx:
         column, u.getUsername()
         );
 
-        if (r.affected_rows() == 0) return "Save failed: no matching user";
+        if (r.affected_rows() == 0) return "Update failed: no matching user";
         
         txn.commit();  
         

@@ -9,7 +9,9 @@ loc = 1;
 const display = document.getElementById("display"); // get the display
 let updateTimer = null, updateTempoMeter = null;
 let startTime = 0, elapsedTime = 0, seconds = 0, minutes = 0;
-let running = false;
+let single = false;
+let runningSingle = false;
+let runningAll = false;
 
 document.getElementById('bpmNum').addEventListener('keydown', (event) => {
     if(event.key == 'Enter' && document.getElementById("bpmNum").value != proj.bpm) 
@@ -27,24 +29,43 @@ document.getElementById('playBtn').addEventListener('click', async () => {
         return;
     }
 
-    if(!running){
-        // increment the time and update it
-        startTime = Date.now() - elapsedTime;
-        updateTimer = setInterval(updateTime, 10);
-        updateTempoMeter = setInterval(updateTempo, mspb);
+    if(runningAll)
+        reset();
 
-        Tone.getTransport().start();
-
-        // swap
-        document.getElementById('playBtn').style.display="none";
-        document.getElementById('pauseBtn').style.display="inline-block";
-
-        running = true;
-    }
+    if(!runningSingle)
+        playSingle();
 });
 
 document.getElementById('pauseBtn').addEventListener('click', () => {
-    pause();
+    pauseSingle();
+    Tone.getTransport().pause();// Pause the transport
+});
+
+document.getElementById('playAllBtn').addEventListener('click', async () => {   
+    if(parseInt(seconds) >= (col - 1) || loc == col)
+        reset();
+
+    await Tone.start(); // Ensure Tone.js is started before playing sound
+    loop.start(0);
+    if (!isLoaded) {
+        console.log(`${instru.instruName} is still loading. Please wait...`);
+        return;
+    }
+
+    if(runningSingle)
+        reset();
+
+    if(!runningAll){
+        if(bgLoop.state!='started')  // Check if the background loop is not already started
+            bgLoop.start(0); // Start the background loop at time 0
+
+        playAll();
+    }
+        
+});
+
+document.getElementById('pauseAllBtn').addEventListener('click', () => {
+    pauseAll();
     Tone.getTransport().pause();// Pause the transport
 });
 
@@ -66,35 +87,86 @@ function changeBpm() {
     reset();
 }
 
-function pause(){
-    if(running){
-        // stop the time
-        clearInterval(updateTimer);
-        clearInterval(updateTempoMeter);
-        elapsedTime = Date.now() - startTime;
+function playSingle(){
+    // increment the time and update it
+    startTime = Date.now() - elapsedTime;
+    updateTimer = setInterval(updateTime, 10);
+    updateTempoMeter = setInterval(updateTempo, mspb);
 
-        Tone.getTransport().pause();// Pause the transport
+    Tone.getTransport().start();
 
-        // swap
-        document.getElementById('pauseBtn').style.display="none";
-        document.getElementById('playBtn').style.display="inline-block";
+    // swap
+    document.getElementById('playBtn').style.display="none";
+    document.getElementById('pauseBtn').style.display="inline-block";
 
-        running = false;
-    }
+    runningSingle = true;
+}
+
+function pauseSingle(){
+    // stop the time
+    clearInterval(updateTimer);
+    clearInterval(updateTempoMeter);
+    elapsedTime = Date.now() - startTime;
+
+    Tone.getTransport().pause();// Pause the transport
+
+    // swap
+    document.getElementById('pauseBtn').style.display="none";
+    document.getElementById('playBtn').style.display="inline-block";
+
+    runningSingle = false;
+
+}
+
+function playAll(){
+    // increment the time and update it
+    startTime = Date.now() - elapsedTime;
+    updateTimer = setInterval(updateTime, 10);
+    updateTempoMeter = setInterval(updateTempo, mspb);
+
+    Tone.getTransport().start();
+
+    // swap
+    document.getElementById('playAllBtn').style.display="none";
+    document.getElementById('pauseAllBtn').style.display="inline-block";
+
+    runningAll = true;
+}
+
+function pauseAll(){
+    // stop the time
+    clearInterval(updateTimer);
+    clearInterval(updateTempoMeter);
+    elapsedTime = Date.now() - startTime;
+
+    Tone.getTransport().pause();// Pause the transport
+
+    // swap
+    document.getElementById('pauseAllBtn').style.display="none";
+    document.getElementById('playAllBtn').style.display="inline-block";
+
+    runningAll = false;
 }
 
 function reset(){
     // clear the timer and set everything back to zero
     clearInterval(updateTimer);
     clearInterval(updateTempoMeter);
-    loc = 1, startTime = 0, elapsedTime = 0, seconds = 0, minutes = 0;
-    running = false;
+    loc = 1, startTime = 0, elapsedTime = 0, seconds = 0, minutes = 0, currentStep = 0;
+    runningSingle = false;
+    runningAll = false;
     display.textContent = "00:00";
     tempoMeter.style = "grid-column: 1";
+
+    bgLoop.stop();
+    bgLoop.position=0;
+
     // swap
     document.getElementById('pauseBtn').style.display="none"; 
     document.getElementById('playBtn').style.display="inline-block";
-    }
+    document.getElementById('pauseAllBtn').style.display="none"; 
+    document.getElementById('playAllBtn').style.display="inline-block";
+}
     
 function updateTime(){
     // set paramters
@@ -126,9 +198,17 @@ function updateTime(){
         
         display.textContent = `${minutes}:${seconds}`;
         
+        if(runningSingle)
+            single = true;
+        else
+            single = false;
+
         reset();
-        currentStep=0; // Reset the current step to 0 if it has reached the end
-        document.getElementById('playBtn').dispatchEvent(new Event("click"));
+
+        if(single)
+            document.getElementById('playBtn').dispatchEvent(new Event("click"));
+        else
+            document.getElementById('playAllBtn').dispatchEvent(new Event("click"));
     }
 }
 
@@ -139,10 +219,17 @@ function updateTempo(){
     }
     else{
         tempoMeter.style.justifySelf = `end`;
-        loc = col;
-        currentStep = 0; // Reset the current step to 0 if it has reached the end
+
+        if(runningSingle)
+            single = true;
+        else
+            single = false;
 
         reset();
-        document.getElementById('playBtn').dispatchEvent(new Event("click"));
+
+        if(single)
+            document.getElementById('playBtn').dispatchEvent(new Event("click"));
+        else
+            document.getElementById('playAllBtn').dispatchEvent(new Event("click"));
     }
 }
