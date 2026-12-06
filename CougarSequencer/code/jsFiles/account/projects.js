@@ -46,7 +46,7 @@ function createSong(counter, songName) {
     selectButton.innerText = "Select";
 
     const deleteButton = document.createElement('button');
-    deleteButton.id ="deleteBtn";
+    deleteButton.id ="deleteProjectBtn";
     deleteButton.setAttribute("aria-label", "Delete Song Button");
     deleteButton.title = "Delete Song";
     deleteButton.innerText = "Delete";

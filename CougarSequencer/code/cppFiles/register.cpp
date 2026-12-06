@@ -21,8 +21,8 @@ string registerUser(const string& username, const string& password, user& u, pqx
         
         // how to do SQL in C++, sending these parameters of what SQL code you want to run and the parameters that you want to insert
         exec_p(txn, 
-        "INSERT INTO users (user_name, pass_word, salt) VALUES ($1, $2, $3)",
-        username, hp, s
+        "INSERT INTO users (user_name, pass_word, salt, projectCounter) VALUES ($1, $2, $3, $4)",
+        username, hp, s, 0
         );
 
         // If it worked - they chose a username that no one else had
@@ -34,7 +34,7 @@ string registerUser(const string& username, const string& password, user& u, pqx
         u.setId(stoi(id[0][0].c_str()));
 
         auto counter = exec_p(txn,
-        "SELECT counter FROM users WHERE id = $1",
+        "SELECT projectCounter FROM users WHERE id = $1",
         u.getId()
         );
 

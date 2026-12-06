@@ -41,6 +41,14 @@ class project {
         return `${this.grid}`
     }
 
+    set song_name(s) {
+        this.song_name = s;
+    }
+
+    get song_name() {
+        return `${this.song_name}`
+    }
+
     static clear() {
         sessionStorage.removeItem('project');
     }
@@ -176,6 +184,10 @@ class user {
 
     get counter() {
         return this.#counter;
+    }
+
+    set username(u) {
+        this.#username = u;
     }
 
     set counter(c) {

@@ -12,7 +12,7 @@ const sampleConfigs = {
     Drums:{
         baseUrl:  'https://tonejs.' + 'github.io/audio/drum-samples/acoustic-kit/',
     }
-
+    
    
 };
 

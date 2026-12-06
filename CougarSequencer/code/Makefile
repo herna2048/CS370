@@ -1,9 +1,9 @@
 SRC_DIR   := cppFiles
 BUILD_DIR := build
-SRCS      := server.cpp greeter.cpp register.cpp login.cpp dbLogin.cpp createProject.cpp openProject.cpp saveProject.cpp getSongName.cpp encrypt.cpp
+SRCS      := server.cpp greeter.cpp register.cpp login.cpp changeUserPass.cpp deleteUser.cpp dbLogin.cpp createProject.cpp deleteProject.cpp openProject.cpp saveProject.cpp getSongName.cpp encrypt.cpp
 OBJS      := $(addprefix $(BUILD_DIR)/, $(SRCS:.cpp=.o))
 DEPS      := $(OBJS:.o=.d)
-TARGET    := $(SRC_DIR)/compiled
+TARGET    := compiled
 
 UNAME := $(shell uname -s)
 
@@ -15,7 +15,7 @@ else
     LDFLAGS  :=
 endif
 
-CXXFLAGS += -MMD -MP
+CXXFLAGS += -Wall -Wextra -MMD -MP
 LDLIBS   := -lpqxx -lpq -lpthread
 
 # Link step: .o files -> executable

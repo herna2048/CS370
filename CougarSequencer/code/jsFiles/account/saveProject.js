@@ -19,7 +19,7 @@
 
     // connect with the C++ specific function for the POST request and push in the specific parameters
       const response = await fetch('http://localhost:18080/api/saveProject', {
-        method: 'POST',
+        method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ bpm: proj.bpm, grid: JSON.parse(proj.grid), song_name: proj.song_name, id: proj.id })
       });

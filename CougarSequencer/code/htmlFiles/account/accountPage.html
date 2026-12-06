@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CougarSequencer - Verify Account</title>
+  <link rel="icon" type="image/png" href="../../images/Logo.png">
+  <link rel ="stylesheet" href="../../cssFiles/style.css">
+</head>
+<body>
+
+  <!--This is to go back-->
+  <button id = "backBtn"
+          class="sendBtn"
+          onclick = "history.back()"
+          type = "button"
+          aria-label = "Welcome Page Button"
+          title = "Welcome Page">
+          Back</button>
+
+    <div class = "tool-bar">
+            <button
+                id = "usernameBtn"
+                class="sendBtn"
+                type = "button"
+                aria-label = "Change Username Button"
+                title = "Change Username">
+                Change Username</button>
+            
+            <button
+                id = "passwordBtn"
+                class="sendBtn"
+                type = "button"
+                aria-label = "Change Password Button"
+                title = "Change Password">
+                Change Password</button>
+
+            <input id="choice" type="text" placeholder="Enter new " style="display: none;">
+
+            <button
+                id = "deleteUserBtn"
+                class="sendBtn"
+                type = "button"
+                aria-label = "Delete Account Button"
+                title = "Delete Account">
+                Delete Account</button>
+
+            <button
+                id = "undoBtn"
+                class="sendBtn"
+                type = "button"
+                aria-label = "Undo Button"
+                title = "Undo"
+                style="display: none;">
+                Undo</button>
+
+            <div id="login" class="form-row" style="display: none;">
+                <input type="text" class="input" id="username" placeholder="username"/><br>
+                <input type="password" class="input" id="password" placeholder="password"/><br>
+                <button id="loginBtn" class="sendBtn" type="submit">Delete</button>
+            </div>
+        </div>
+
+  <!-- To involve the JS code for gathering the data that the user submits via button -->
+  <script src="../../jsFiles/getUserinfo.js"></script>
+  <script src="../../jsFiles/account/changeUserPass.js"></script>
+  <script src="../../jsFiles/account/deleteUser.js"></script>
+</body>
+</html>

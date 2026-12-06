@@ -11,9 +11,12 @@
 #include "../hFiles/greeter.h"
 #include "../hFiles/account/register.h"
 #include "../hFiles/account/login.h"
+#include "../hFiles/account/changeUserPass.h"
+#include "../hFiles/account/deleteUser.h"
 #include "../hFiles/account/createProject.h"
 #include "../hFiles/account/openProject.h"
 #include "../hFiles/account/saveProject.h"
+#include "../hFiles/account/deleteProject.h"
 #include "../hFiles/account/getSongName.h"
 #include "../hFiles/account/encrypt.h"
 
@@ -106,6 +109,37 @@ CROW_ROUTE(app, "/api/login").methods(crow::HTTPMethod::POST)
     return response;
 });
 
+// the POST for when you request to submit data for the database to select the username to see if it has a corresponding password
+CROW_ROUTE(app, "/api/changeUserPass").methods(crow::HTTPMethod::PUT)
+([&conn, &u](const crow::request& req) {
+    auto body = crow::json::load(req.body);
+    // check to see if there is a body and it contains what we had sent over in the js
+    if (!body || !body.has("choice") || !body.has("answer")) {
+        return crow::response(400, "{\"error\": \"Missing name field\"}");
+    }
+
+    crow::json::wvalue res;
+    // Call function defined in changeUserPass.cpp
+    res["changeUserPass"] = changeUserPass(body["choice"].s(), body["answer"].s(), u, conn);
+
+    crow::response response(res);
+    response.set_header("Content-Type", "application/json");
+    return response;
+});
+
+// the POST for when you request to submit data for the database to select the username to see if it has a corresponding password
+CROW_ROUTE(app, "/api/deleteUser").methods(crow::HTTPMethod::DELETE)
+([&conn, &u]() {
+    crow::json::wvalue res;
+    // Call function defined in deleteUser.cpp
+
+    res["deleteUser"] = deleteUser(u, conn);
+
+    crow::response response(res);
+    response.set_header("Content-Type", "application/json");
+    return response;
+});
+
 // the PUT for when you request to submit data for the database to select the username to see if it has a corresponding password
 CROW_ROUTE(app, "/api/logOut").methods(crow::HTTPMethod::PUT)
 ([&conn, &u](const crow::request& req) {
@@ -177,7 +211,7 @@ CROW_ROUTE(app, "/api/openProject").methods(crow::HTTPMethod::POST)
 });
 
 // the POST for when you request to submit data for the database for the specific song
-CROW_ROUTE(app, "/api/saveProject").methods(crow::HTTPMethod::POST)
+CROW_ROUTE(app, "/api/saveProject").methods(crow::HTTPMethod::PUT)
 ([&conn, &u](const crow::request& req) {
     auto body = json::parse(req.body);
 
@@ -196,6 +230,24 @@ CROW_ROUTE(app, "/api/saveProject").methods(crow::HTTPMethod::POST)
 
     // Call function defined in saveProject.cpp
     res["saveProject"] = saveProject(p, conn);
+
+    crow::response response(res);
+    response.set_header("Content-Type", "application/json");
+    return response;
+});
+
+// the POST for when you request to submit data for the database to select the username to see if it has a corresponding password
+CROW_ROUTE(app, "/api/deleteProject").methods(crow::HTTPMethod::DELETE)
+([&conn, &u](const crow::request& req) {
+    auto body = crow::json::load(req.body);
+    // check to see if there is a body and it contains what we had sent over in the js
+    if (!body || !body.has("song_name")) {
+        return crow::response(400, "{\"error\": \"Missing name field\"}");
+    }
+
+    crow::json::wvalue res;
+    // Call function defined in changeUserPass.cpp
+    res["deleteProject"] = deleteProject(body["song_name"].s(), u, conn);
 
     crow::response response(res);
     response.set_header("Content-Type", "application/json");
