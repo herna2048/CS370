@@ -21,3 +21,65 @@
       else
         document.getElementById('loginOutput').innerText = data.login;
     });
+
+    //Initialize for the Google Sign-in
+    window.addEventListener("load", ()=> {
+      google.accounts.id.initialize({
+        client_id: "969211565481-c4o1ginpkcdf54l5s5r0a534qvfh4957.apps.googleusercontent.com",
+        callback: handleGoogleLogIn
+      });
+
+      //Google Signin Button
+      google.accounts.id.renderButton(
+        document.getElementById("googleSignInButton"),
+        {
+          theme: "outline",
+          size: "large",
+          text: "singin_with",
+          shape: "rectangular",
+          width: 250
+        }
+      );
+    });
+
+     //handle Google Login response
+    //recieve response from Google 
+    async function handleGoogleLogIn(response) {
+        //console.log("Google login callback triggered!");//test
+        try {
+            // Send Google's credential to our C++ server.
+            const serverResponse = await fetch('http://localhost:18080/api/google/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    credential: response.credential
+                })
+           });
+
+            // Convert the server response into JavaScript data.
+            const data = await serverResponse.json();
+
+             // Check whether Login succeeded. Success? Create userInfo containing ID and Username. Stores and sends user to SongManager
+            if (data.login === "success") {
+              const u = new user(data.id, data.username, data.count);
+              u.save();
+
+              window.location.replace("/account/songManager.html");
+            }
+            else {
+               // Display the error returned by the server.
+                document.getElementById('loginOutput').innerText =
+                    data.login || data.error || "Google login failed.";
+            }
+        }
+        // Handle problems communicating with the server. Try fails.
+        catch (error) {
+            console.error("Google login error:", error);
+
+            document.getElementById('loginOutput').innerText =
+                "Could not communicate with the server.";
+        }
+    }
+

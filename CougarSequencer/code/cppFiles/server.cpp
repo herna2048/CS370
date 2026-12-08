@@ -20,6 +20,7 @@
 #include "../hFiles/account/deleteProject.h"
 #include "../hFiles/account/getSongName.h"
 #include "../hFiles/account/encrypt.h"
+#include "../hFiles/account/googleAuth.h"
 
 using namespace std;
 
@@ -45,6 +46,18 @@ pqxx::connection conn(connStr);
 
 // creating the app for the crow in order to connect to the server
 crow::App<CORSRules> app;
+
+//homepage for https
+CROW_ROUTE(app, "/")
+([]() {
+    return serverFile("homePage.html");
+});
+
+// Serve HTML, CSS, JavaScript, and image files
+CROW_ROUTE(app, "/<path>")
+([](const std::string& path) {
+    return serverFile(path);
+});
 
 // initializing the response code to be 204 for no content
 CROW_ROUTE(app, "/<path>").methods(crow::HTTPMethod::OPTIONS)
@@ -294,6 +307,88 @@ CROW_ROUTE(app, "/api/getSongName").methods(crow::HTTPMethod::POST)
     crow::response res(out.dump());
     res.add_header("Content-Type", "application/json");
     return res;
+});
+
+
+// Endpoint for registering users through Google
+CROW_ROUTE(app, "/api/google/register").methods(crow::HTTPMethod::POST)
+([&conn](const crow::request& req) {
+
+    // Read the JSON data sent by the frontend
+    auto body = crow::json::load(req.body);
+
+    // Make sure the Google credential was provided
+    if (!body || !body.has("credential")) {
+        return crow::response(400, "{\"error\":\"Missing Google credential\"}");
+    }
+
+    // Retrieve the credential sent by Google
+    string credential = body["credential"].s();
+
+    // Variables that will store Google's verified account information
+    string email;
+    string googleSub;
+
+    // Verify the credential before allowing registration
+    if (!verifyGoogleToken(credential, email, googleSub)) {
+        return crow::response(401, "{\"error\":\"Google verification failed\"}");
+    }
+
+    // Register the verified Google account in PostgreSQL
+    int id = 0;
+    string result = registerGoogleUser(email, googleSub, id, conn);
+
+    // Prepare the response for the frontend
+    crow::json::wvalue res;
+    res["register"] = result;
+
+    // If registration succeeded, return the database user ID
+    if (result == "success") {
+        res["id"] = id;
+        res["username"] = email;
+    }
+
+    return crow::response(200, res);//success
+});
+
+// Google OAuth login route
+CROW_ROUTE(app, "/api/google/login").methods(crow::HTTPMethod::POST)
+([&conn](const crow::request& req) {
+
+    // Convert the incoming request into JSON
+    auto body = crow::json::load(req.body);
+
+    if (!body) {
+        return crow::response(400, "Invalid JSON request.");
+    }
+
+    // Get the Google credential sent by login.js.
+    string credential = body["credential"].s();
+
+    // Variables to store the verified Google account information
+    string email;
+    string googleSub;
+
+    // Verify the credential using our existing Google token function
+    if (!verifyGoogleToken(credential, email, googleSub)) {
+        return crow::response(401, "Google verification failed.");
+    }
+
+    // Look for the Google account in our database
+    int id = 0;
+    string loginResult = loginGoogleUser(email, googleSub, id, conn);
+
+    // Prepare the response for login.js.
+    crow::json::wvalue response;
+
+    response["login"] = loginResult;
+
+    if (loginResult == "success") {
+        response["id"] = id;
+        response["username"] = email;
+    }
+
+    return crow::response(response); //send to JS
 });
 
     app.port(18080).run();

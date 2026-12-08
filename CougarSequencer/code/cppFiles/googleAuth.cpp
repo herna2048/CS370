@@ -7,6 +7,7 @@
 #include <sstream>
 #include <curl/curl.h>
 #include <nlohmann/json.hpp>
+#include "helper.hpp"
 #include "../hFiles/crow_all.h" // API
 #include "../hFiles/userId.h"
 #include "../hFiles/account/googleAuth.h"

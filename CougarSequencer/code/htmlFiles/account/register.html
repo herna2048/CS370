@@ -32,6 +32,7 @@
         <input type ="password" class="input acc-input" id="password" placeholder = "password">
 
         <button id="registertBtn" class="acc-res" type="button">Send</button>
+        <div id="googleSignUpButton"></div>
 
         <div id="registerOutput" class="registerOutput"></div>
       </div>
@@ -54,6 +55,7 @@
 </main>
 
   <!-- To involve the JS code for gathering the data that the user submits via button -->
+   <script src="https://accounts.google.com/gsi/client" async defer></script><!--google log in-->
   <script src="../../jsFiles/getUserinfo.js"></script>
   <script src="../../jsFiles/account/register.js"></script>
 </body>

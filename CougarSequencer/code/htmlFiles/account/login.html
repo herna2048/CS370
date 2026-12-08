@@ -29,6 +29,7 @@
         <input type="text" class="input acc-input" id="username" placeholder="username">
         <input type="password" class="input acc-input" id="password" placeholder="password">
         <button id="loginBtn" class="acc-res" type="button">Login</button>
+        <div id="googleSignInButton"></div>
 
         <!--error response-->
         <div id="loginOutput" class="loginOutput"></div>
@@ -70,6 +71,7 @@
           Back</button> -->
 
   <!-- To involve the JS code for gathering the data that the user submits via button -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script><!--google log in-->
   <script src="../../jsFiles/getUserinfo.js"></script>
   <script src="../../jsFiles/account/login.js"></script>
 </body>
