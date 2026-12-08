@@ -19,7 +19,7 @@
             width:65px;
             height: 65px;
 
-            padding: 0;
+            gap: 10px;
             border: none;
             border-radius: 16px;
 
@@ -27,6 +27,7 @@
             color: #032B44;
             font-size: 15px;
             cursor: pointer;
+            border-radius: 10px;
 
             display:inline-flex;
             align-items: center;
@@ -36,8 +37,8 @@
 
         /* For send buttons */
         .sendBtn{
-            width:55px;
-            height: 35px;
+            width:  75px;
+            height: 45px;
         }
 
         /* For image buttons */
@@ -61,7 +62,7 @@
         .toolBar{
             display: flex;
             flex-direction: row;
-            align-items: center;
+            /* align-items: center; */
             gap: 12px;
             padding: 12px 20px;
             border-radius: 10px;
@@ -84,26 +85,77 @@
 
         /* For Song Manager */
         .songBoxContainer{
+            display: flex;
+            /* flex-direction: column; */
+            
             color: hsl(0, 0%, 100%);
-            width: 400px;
+            width: 250px;
             border: 3px solid hsl(0, 0%, 100%);
-            margin-right: 15px;
             margin-bottom: 15px;
-            padding: 5px;
-            display: inline-block;
+            /* display: inline-block; */
+            /* alxign-self: center; */
+            /* align-items: center; */
+       }
+       
+         .songBox{
+            width:250px;
+            border: 3px solid hsl(0, 0%, 100%);
+            /* margin-right: 15px; */
+            margin-bottom: 15px;
+            /* display: inline-block; */
             align-self: center;
+        }
+       
+         
+        .songMain{
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-sizing: border-box;
+            padding: 35px;
+        } 
+
+        .managerHeader{
+            text-align: center;
+            margin-bottom: 5px;
         }
 
-        .songBox{
-            color: hsl(0, 0%, 100%);
-            width: 400px;
-            border: 3px solid hsl(0, 0%, 100%);
-            margin-right: 15px;
-            margin-bottom: 15px;
-            padding: 5px;
-            display: inline-block;
-            align-self: center;
+        .managerHeader h1{
+            font-size: 50px;
         }
+
+        .manager-btn-form{
+            display: flex;
+            flex-direction: column;
+            align-items: left;
+            gap: 15px;
+            position: absolute;
+            right: 265px;
+            top: 300px;
+        }
+
+        .manager-btn-form .create-btn {
+            background-color: #0ac038;
+            width:  75px;
+            height: 45px;
+        }
+
+        .manager-btn-form input{
+            position: absolute;
+            top: 120px;
+            left: 5px;
+            width: 180px;
+            height: 40px;
+        }
+
+        .create-btn:hover{
+            background-color: #08932b;
+        }
+
+
+
         /*Shared styles*/
 
         /*title leters*/

@@ -1,13 +1,99 @@
-.sequencer-container{
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+/* General CSS for all html */
+:root {
+    --bg-color: #071923;
+    --grid-line: #FFFFFF;
+    --active-note: #FFFFFF;
 }
 
+body {
+    background-color: var(--bg-color);
+    color: #FFFFFF; /*default text color(white)*/
+    display: flex; /*activates flexbot module which will eventually help with allignment*/
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* the minimum height is 100 percent of the window but it can grow if expanded*/
+    box-sizing: border-box; /*helps prevent breaking the grid when we size it*/
+}
+
+button{
+    cursor: pointer;
+    padding: 6px 16px;
+    text-align: center;
+    min-width: 5rem;
+    background-color: #38BDF8;
+    color: #032B44;
+    border: 1px solid #444;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: background-color 0.2s;
+}
+
+/* For back buttons */
+#backBtn{
+    position: absolute;
+    left: 10px;
+}
+
+button:hover{
+    background-color: #0E7490;
+    color: #032B44;
+}
+
+
+.sequencer-layout-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: max-content; 
+    gap: 10px;
+}
+
+.top-controls-panel {
+    align-items: center;
+    margin-bottom: 10px
+}
+
+.playback-cluster{
+    position: absolute;
+    gap: 20px;
+    right: 500px;
+}
+
+.volumeSlider {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+#volume{
+    width: 120px;
+    cursor: pointer;
+}
+
+#volumeLabel{
+    position: absolute;
+    top: 0px;
+    right: 125px;
+}
+
+
+/* GRID */
 .sequencer-layout{ /*locks the layout*/
     display:flex;
     align-items: center;
     height: min(85vw,85vh);
+}
+
+/*this is for the note containers*/
+.labels-container{
+    display:grid;
+    grid-template-rows: repeat(var(--col),1fr);
+    height: 100%;
+    padding-right: 10px;
+    font-family: monospace;
+    font-size: min(1.5vw,1.5vh,14px);
+    text-align: right;
+    align-items: center;
+    color:rgba(255,255,255,0.8);
 }
 
 .grid-container{
@@ -36,78 +122,19 @@
     z-index: 10;
 }
 
-.cell:hover{
-    background-color:#82948f /*a grey color that appear when the cursor hovers over a box/note*/
-}
-
-.cell.active{
-    background-color: var(--active-note);
-}
-
-#volumeSlider{
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: white;
-}
-
-#volumeSlider input{
-    width: 120px;
-    cursor: pointer;
-}
-
-/*this is for the note containers*/
-.labels-container{
-    display:grid;
-    grid-template-rows: repeat(var(--col),1fr);
-    height: 100%;
-    padding-right: 10px;
-    font-family: monospace;
-    font-size: min(1.5vw,1.5vh,14px);
-    text-align: right;
-    align-items: center;
-    color:rgba(255,255,255,0.8);
-}
-
 #display{
     font-size: 2rem;
     font-family: monospace;
     font-weight: bold;
-    color: hsl(0, 0%, 30%);
+    color: white;
     text-shadow: 2px 2px 2px hsl(0, 0%, 0%, 0.75);
     margin-bottom: 25px;
 }
 
-.sequencer-layout-wrapper {
-    display: flex;
-    flex-direction: column;
-    width: max-content;
+.cell:hover{
+    background-color:#0E7490; /*a grey color that appear when the cursor hovers over a box/note*/
 }
 
-.top-controls-panel {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width:100%;
-    margin-bottom: 10px
-}
-
-.playback-cluster{
-    display: flex;
-    gap:8px;
-}
-
-.btn, .sendBtn {
-    cursor: pointer;
-    padding: 6px 16px;
-    background-color: #38BDF8;
-    color: #032B44;
-    border: 1px solid #444;
-    border-radius: 4px;
-    font-size: 1rem;
-    transition: background-color 0.2s;
-}
-
-.btn:hover, .sendBtn:hover{
-    background-color:#0E7490;
+.cell.active{
+    background-color: var(--active-note);
 }

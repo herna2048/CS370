@@ -28,7 +28,7 @@
         project.load();
         Grid.clear();
         instrument.clear();
-        window.location.href = "songManager.html";
+        window.location.href = "/account/songManager.html";
       }
       else
         console.log(data.saveProject);

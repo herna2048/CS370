@@ -22,18 +22,18 @@ document.getElementById('playBtn').addEventListener('click', async () => {
     if(parseInt(seconds) >= (col - 1) || loc == col)
         reset();
 
-    await Tone.start(); // Ensure Tone.js is started before playing sound
-    loop.start(0);
-    if (!isLoaded) {
-        console.log(`${instru.instruName} is still loading. Please wait...`);
-        return;
-    }
-
     if(runningAll)
         reset();
 
-    if(!runningSingle)
+    if(!runningSingle) {
+        await Tone.start(); // Ensure Tone.js is started before playing sound
+        loop.start(0);
+        if (!isLoaded) {
+            console.log(`${instru.instruName} is still loading. Please wait...`);
+            return;
+        }
         playSingle();
+    }
 });
 
 document.getElementById('pauseBtn').addEventListener('click', () => {
@@ -45,17 +45,18 @@ document.getElementById('playAllBtn').addEventListener('click', async () => {
     if(parseInt(seconds) >= (col - 1) || loc == col)
         reset();
 
-    await Tone.start(); // Ensure Tone.js is started before playing sound
-    loop.start(0);
-    if (!isLoaded) {
-        console.log(`${instru.instruName} is still loading. Please wait...`);
-        return;
-    }
-
     if(runningSingle)
         reset();
 
     if(!runningAll){
+        await Tone.start(); // Ensure Tone.js is started before playing sound
+        loop.start(0);
+
+        if (!isLoaded) {
+            console.log(`${instru.instruName} is still loading. Please wait...`);
+            return;
+        }
+
         if(bgLoop.state!='started')  // Check if the background loop is not already started
             bgLoop.start(0); // Start the background loop at time 0
 
@@ -148,6 +149,10 @@ function pauseAll(){
     runningAll = false;
 }
 
+function clearButton() {
+    reset();
+}
+
 function reset(){
     // clear the timer and set everything back to zero
     clearInterval(updateTimer);
@@ -207,7 +212,7 @@ function updateTime(){
 
         if(single)
             document.getElementById('playBtn').dispatchEvent(new Event("click"));
-        else
+        else 
             document.getElementById('playAllBtn').dispatchEvent(new Event("click"));
     }
 }
@@ -229,7 +234,7 @@ function updateTempo(){
 
         if(single)
             document.getElementById('playBtn').dispatchEvent(new Event("click"));
-        else
+        else 
             document.getElementById('playAllBtn').dispatchEvent(new Event("click"));
     }
 }

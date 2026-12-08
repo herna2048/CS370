@@ -53,19 +53,6 @@ CROW_ROUTE(app, "/")
     return serverFile("homePage.html");
 });
 
-// Serve HTML, CSS, JavaScript, and image files
-CROW_ROUTE(app, "/<path>")
-([](const std::string& path) {
-    return serverFile(path);
-});
-
-// initializing the response code to be 204 for no content
-CROW_ROUTE(app, "/<path>").methods(crow::HTTPMethod::OPTIONS)
-([](crow::response& res, std::string) {
-    res.code = 204;
-    res.end();
-});
-
 // the get for the greeter button, when you push it, you send out a request which this function then sends back through res["greeter"], reads data
 CROW_ROUTE(app, "/api/greeter").methods(crow::HTTPMethod::GET)
 ([]() {
@@ -120,6 +107,85 @@ CROW_ROUTE(app, "/api/login").methods(crow::HTTPMethod::POST)
     crow::response response(res);
     response.set_header("Content-Type", "application/json");
     return response;
+});
+
+// Endpoint for registering users through Google
+CROW_ROUTE(app, "/api/google/register").methods(crow::HTTPMethod::POST)
+([&conn, &u](const crow::request& req) {
+
+    // Read the JSON data sent by the frontend
+    auto body = crow::json::load(req.body);
+
+    // Make sure the Google credential was provided
+    if (!body || !body.has("credential")) {
+        return crow::response(400, "{\"error\":\"Missing Google credential\"}");
+    }
+
+    // Retrieve the credential sent by Google
+    string credential = body["credential"].s();
+
+    // Variables that will store Google's verified account information
+    string googleSub;
+
+    // Verify the credential before allowing registration
+    if (!verifyGoogleToken(credential, googleSub, u)) {
+        return crow::response(401, "{\"error\":\"Google verification failed\"}");
+    }
+
+    // Register the verified Google account in PostgreSQL
+    crow::json::wvalue res;
+
+    string result = registerGoogleUser(googleSub, u, conn);
+    
+    res["register"] = result;
+
+    // If registration succeeded, return the database user ID
+    if (result == "success") {
+        res["id"] = u.getId();
+        res["username"] = u.getUsername();
+        res["counter"] =  u.getCounter();
+    }
+
+    return crow::response(200, res);//success
+});
+
+// Google OAuth login route
+CROW_ROUTE(app, "/api/google/login").methods(crow::HTTPMethod::POST)
+([&conn, &u](const crow::request& req) {
+
+    // Convert the incoming request into JSON
+    auto body = crow::json::load(req.body);
+
+    if (!body) {
+        return crow::response(400, "Invalid JSON request.");
+    }
+
+    // Get the Google credential sent by login.js.
+    string credential = body["credential"].s();
+
+    // Variables to store the verified Google account information
+    string googleSub;
+
+    // Verify the credential using our existing Google token function
+    if (!verifyGoogleToken(credential, googleSub, u)) {
+        return crow::response(401, "Google verification failed.");
+    }
+
+    // Prepare the response for login.js.
+    crow::json::wvalue res;
+
+    // Look for the Google account in our database
+    string result =  loginGoogleUser(googleSub, u, conn);
+
+    res["login"] = result;
+
+    if (result == "success") {
+        res["id"] = u.getId();
+        res["username"] = u.getUsername();
+        res["counter"] =  u.getCounter();
+    }
+
+    return crow::response(res); //send to JS
 });
 
 // the POST for when you request to submit data for the database to select the username to see if it has a corresponding password
@@ -309,89 +375,20 @@ CROW_ROUTE(app, "/api/getSongName").methods(crow::HTTPMethod::POST)
     return res;
 });
 
-
-// Endpoint for registering users through Google
-CROW_ROUTE(app, "/api/google/register").methods(crow::HTTPMethod::POST)
-([&conn](const crow::request& req) {
-
-    // Read the JSON data sent by the frontend
-    auto body = crow::json::load(req.body);
-
-    // Make sure the Google credential was provided
-    if (!body || !body.has("credential")) {
-        return crow::response(400, "{\"error\":\"Missing Google credential\"}");
-    }
-
-    // Retrieve the credential sent by Google
-    string credential = body["credential"].s();
-
-    // Variables that will store Google's verified account information
-    string email;
-    string googleSub;
-
-    // Verify the credential before allowing registration
-    if (!verifyGoogleToken(credential, email, googleSub)) {
-        return crow::response(401, "{\"error\":\"Google verification failed\"}");
-    }
-
-    // Register the verified Google account in PostgreSQL
-    int id = 0;
-    string result = registerGoogleUser(email, googleSub, id, conn);
-
-    // Prepare the response for the frontend
-    crow::json::wvalue res;
-    res["register"] = result;
-
-    // If registration succeeded, return the database user ID
-    if (result == "success") {
-        res["id"] = id;
-        res["username"] = email;
-    }
-
-    return crow::response(200, res);//success
+// Serve HTML, CSS, JavaScript, and image files
+CROW_ROUTE(app, "/<path>")
+([](const std::string& path) {
+    return serverFile(path);
 });
 
-// Google OAuth login route
-CROW_ROUTE(app, "/api/google/login").methods(crow::HTTPMethod::POST)
-([&conn](const crow::request& req) {
-
-    // Convert the incoming request into JSON
-    auto body = crow::json::load(req.body);
-
-    if (!body) {
-        return crow::response(400, "Invalid JSON request.");
-    }
-
-    // Get the Google credential sent by login.js.
-    string credential = body["credential"].s();
-
-    // Variables to store the verified Google account information
-    string email;
-    string googleSub;
-
-    // Verify the credential using our existing Google token function
-    if (!verifyGoogleToken(credential, email, googleSub)) {
-        return crow::response(401, "Google verification failed.");
-    }
-
-    // Look for the Google account in our database
-    int id = 0;
-    string loginResult = loginGoogleUser(email, googleSub, id, conn);
-
-    // Prepare the response for login.js.
-    crow::json::wvalue response;
-
-    response["login"] = loginResult;
-
-    if (loginResult == "success") {
-        response["id"] = id;
-        response["username"] = email;
-    }
-
-    return crow::response(response); //send to JS
+// initializing the response code to be 204 for no content
+CROW_ROUTE(app, "/<path>").methods(crow::HTTPMethod::OPTIONS)
+([](crow::response& res, std::string) {
+    res.code = 204;
+    res.end();
 });
 
-    app.port(18080).run();
+app.port(18080).run();
 
 // if the connection isn't valid
 } catch (const std::exception &e) {

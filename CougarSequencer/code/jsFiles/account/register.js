@@ -17,7 +17,7 @@
       if (data.register === "success"){
         const u = new user(data.id, username, data.counter);
         u.save();
-        window.location.replace("../../htmlFiles/account/songManager.html");
+        window.location.replace("/account/songManager.html");
       }
       else
         document.getElementById('registerOutput').innerText = data.register;
@@ -66,7 +66,7 @@ async function handleGoogleSignUp(response) {
 
         // Check whether registration succeeded.
         if (data.register === "success") {
-            const u = new user(data.id, data.username, data.count);
+            const u = new user(data.id, data.username, data.counter);
             u.save();
 
 

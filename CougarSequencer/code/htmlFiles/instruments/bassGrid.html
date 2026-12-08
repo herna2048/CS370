@@ -7,46 +7,43 @@
     <link rel="icon" type="image/png" href="../../images/Logo.png">
     <!--this section will be used for customization-->
     <link rel="stylesheet" href="../../cssFiles/grid.css">
-    <link rel="stylesheet" href="../../cssFiles/style.css">
     <script src="https://unpkg.com/tone"></script>
 </head>
 <body>
-     <div class="sequencer-container">
-        <div class= "sequencer-layout-wrapper">
-            <div class="top-controls-panel">
-                <!--This is to go back--> 
-                <button class = "sendBtn" id = "backBtn" type = "button" aria-label = "Back Button" title = "Back"> Back</button>
-                <button class = "sendBtn" id = "clearBtn" type = "button" aria-label = "Clear Button" title = "Clear"> Clear</button>
-                <div class ="playback-cluster">
-                    <!--This is to play just the instrument-->
-                    <button class = "btn" id = "playBtn" type = "button" aria-label = "Play Button" title = "Play"> ▶ Bass</button>
-                    <!--This is to pause just the instrument-->
-                    <button class = "btn" id = "pauseBtn" type = "button" aria-label = "Pause Button" title = "Pause" style="display: none;"> ⏸ Bass</button>
-                    <!--This is to play all-->
-                    <button class = "btn" id = "playAllBtn" type = "button" aria-label = "Play Button" title = "Play"> ▶ All</button>
-                    <!--This is to pause all-->
-                    <button class = "btn" id = "pauseAllBtn" type = "button" aria-label = "Pause Button" title = "Pause" style="display: none;"> ⏸ All</button>
-                    <input type="text" class="input" id="bpmNum"/>
-                    <!-- The volume slider -->
-                    <div class = "volumeSlider"> 
-                        <input type="range" id="volume" min="0" max="100" value="70"> 
-                        <label for="volume">Volume</label>
-                    </div>
-                </div>
-
-           </div>
-
-        <h1 id="sequencer-title" class="sequencer-title">Bass</h1>
-        <div class="sequencer-layout">
-            <div class="labels-container" id="labelsColumn"></div>
-            <div class="grid-container" id="sequencerGrid">
-                <div class = "tempoMeter" id="tempoMeter"></div>
-            </div>
-            <div id="display">
-                00:00
+    <div class= "sequencer-layout-wrapper">
+        <div class="top-controls-panel">
+            <!--This is to go back--> 
+            <button class = "sendBtn" id = "backBtn" type = "button" aria-label = "Back Button" title = "Back"> Back</button>
+            <button class = "sendBtn" id = "clearBtn" type = "button" aria-label = "Clear Button" title = "Clear"> Clear</button>
+            <input type="text" class="input" id="bpmNum"/>
+             <!-- The volume slider -->
+            <div class = "volumeSlider"> 
+                <label id="volumeLabel" for="volume">Volume</label>
+                <input type="range" id="volume" min="0" max="100" value="70">
             </div>
         </div>
+        <div class ="playback-cluster">
+            <!--This is to play just the instrument-->
+            <button class = "btn" id = "playBtn" type = "button" aria-label = "Play Button" title = "Play"> ▶ Bass</button>
+            <!--This is to pause just the instrument-->
+            <button class = "btn" id = "pauseBtn" type = "button" aria-label = "Pause Button" title = "Pause" style="display: none;"> ⏸ Bass</button>
+            <!--This is to play all-->
+            <button class = "btn" id = "playAllBtn" type = "button" aria-label = "Play Button" title = "Play"> ▶ All</button>
+            <!--This is to pause all-->
+            <button class = "btn" id = "pauseAllBtn" type = "button" aria-label = "Pause Button" title = "Pause" style="display: none;"> ⏸ All</button>
+        </div>
+
+    <h1 id="sequencer-title" class="sequencer-title">Bass</h1>
+    <div id="display">
+            00:00
+        </div>
+    <div class="sequencer-layout">
+        <div class="labels-container" id="labelsColumn"></div>
+        <div class="grid-container" id="sequencerGrid">
+            <div class = "tempoMeter" id="tempoMeter"></div>
+        </div>
     </div>
+</div>
 
     <script src="../../jsFiles/getUserinfo.js" defer></script>
     <script src="../../jsFiles/grid.js" defer></script>

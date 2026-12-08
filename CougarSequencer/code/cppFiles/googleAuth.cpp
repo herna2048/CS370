@@ -79,7 +79,7 @@ size_t WriteCallback(void* contents, size_t size, size_t nmemb, string* output){
 }
 
 //function verifies Google credential and retrieves users information. Returns true if valid, false if invalid
-bool verifyGoogleToken(const string& credential, string& email, string& googleSub) {
+bool verifyGoogleToken(const string& credential, string& googleSub, user& u) {
     CURL* curl = curl_easy_init();//curl so C++ can communicate with Google
 
     if (!curl) {//if the curl fails to initalize, functions stops here.
@@ -90,21 +90,21 @@ bool verifyGoogleToken(const string& credential, string& email, string& googleSu
     //verify ID Tokens
     string url="https://oauth2.googleapis.com/tokeninfo";
     // Encode the credential so it can safely be included in the URL.
-char* escapedCredential = curl_easy_escape(curl, credential.c_str(), 0);
+    char* escapedCredential = curl_easy_escape(curl, credential.c_str(), 0);
 
-if (!escapedCredential) {
-    curl_easy_cleanup(curl);
-    return false;
-}
+    if (!escapedCredential) {
+        curl_easy_cleanup(curl);
+        return false;
+    }
 
-// Construct the Google verification URL.
-string requestUrl = url + "?id_token=" + escapedCredential;
+    // Construct the Google verification URL.
+    string requestUrl = url + "?id_token=" + escapedCredential;
 
-// We no longer need the temporary encoded string.
-curl_free(escapedCredential);
+    // We no longer need the temporary encoded string.
+    curl_free(escapedCredential);
 
-// Tell CURL where to send the request.
-curl_easy_setopt(curl, CURLOPT_URL, requestUrl.c_str());
+    // Tell CURL where to send the request.
+    curl_easy_setopt(curl, CURLOPT_URL, requestUrl.c_str());
 
     // Set the function that collects Google's response.
     curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, WriteCallback);
@@ -130,7 +130,7 @@ curl_easy_setopt(curl, CURLOPT_URL, requestUrl.c_str());
         cerr << "Google request error: " << curl_easy_strerror(result) << endl;
         cerr << "Google HTTP response code: " << responseCode << endl;
         cerr << "Google response: " << response << endl;
-     return false;
+    return false;
     }
 
     // Convert Google's JSON response into a Crow JSON object.
@@ -175,79 +175,8 @@ curl_easy_setopt(curl, CURLOPT_URL, requestUrl.c_str());
     }
 
     // Store data from Google
-    email = data["email"].s();
-    googleSub = data["sub"].s();//Googles Account ID
+    u.setUsername(data["email"].s());
+    googleSub = data["sub"].s();  //Googles Account ID
 
     return true;
-}
-
-
-// Login CPP
-// Google OAuth login function
-string loginGoogleUser(const string& email, const string& googleSub, int& id, pqxx::connection& conn) {
-    try {
-        // Open a transaction with the database.
-        pqxx::work txn(conn);
-
-        // Search for an account using Google's unique identifier.
-        auto result = exec_p(txn,
-            "SELECT id, user_name FROM users WHERE google_sub = $1",
-            googleSub
-        );
-
-        // If account is not found, system tells user must that they must register first.
-        if (result.empty()) {
-            return "No account is registered with this Google account. Please register first.";
-        }
-
-        // Retrieve the user's database ID.
-        id = stoi(result[0]["id"].c_str());
-
-        // Confirm the email matches the account returned by Google. If not, system returns google account info does not match.
-        if (email != result[0]["user_name"].c_str()) {
-            return "The Google account information does not match.";
-        }
-
-        return "success";
-    }
-    //handle error if try fails.
-    catch (const exception& e) {
-        cerr << "[DB ERROR] Google login failed: " << e.what() << endl;
-        return "There was a problem logging in with Google. Please try again.";
-    }
-}
-
-
-// Register Cpp
-//fuction to register with Google register
-string registerGoogleUser(const string& email, const string& googleSub, int& id, pqxx::connection& conn) {
-    try{
-        pqxx::work txn(conn);
-
-        //Check if google account is already registered
-        auto result = exec_p(txn,"SELECT id FROM users WHERE google_sub = $1",googleSub);
-        if (!result.empty()) {
-            return "This Google account is already registered. Please use Log In.";
-        }
-
-        //Check if email is already used in another account
-        result = exec_p(txn, "SELECT id FROM users WHERE user_name = $1", email);
-        if(!result.empty()){
-            return "An account with this email already exists. Please use Log In with that email.";
-        }
-
-        //if not Registered? Then create the account
-        result = exec_p(txn, "INSERT INTO users (user_name, google_sub) VALUES ($1, $2) RETURNING id", email, googleSub);
-
-        id = stoi(result[0][0].c_str());
-
-        txn.commit();
-
-        return "success";
-    }
-    //Handle error and account could not be made, try fails. 
-    catch (const exception& e) {
-        cerr << "[DB ERROR] Google registration failed: " << e.what() << endl;
-        return "error";
-    }
 }

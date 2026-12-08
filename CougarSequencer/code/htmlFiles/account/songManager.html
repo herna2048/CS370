@@ -12,11 +12,12 @@
         <link rel="stylesheet" href="../../cssFiles/style.css">
 
 <!-- Body section of the HTML file-->
-    <body>
-        <h1> Song Manager </h1>
+    <body class = "songMain">
+        <header class ="managerHeader">
+        <h1 class = "shared-title"> Song Manager </h1>
         <h2 id="userGreeting"></h2>
-        <h4 id="response"> Edit, Delete or Create Songs here! </h4>
-        <hr>
+        <h4 id="response" class = "shared-subtitle"> Edit, Delete or Create Songs here! </h4>
+        </header>
 
         <button id = "backBtn"
             class="sendBtn"
@@ -41,30 +42,38 @@
                 <line x1 ="21" y1="12" x2="9" y2="12"/>
             </svg>    
         </button>
+        
+         <div class = "manager-btn-form">
+            <button
+                id = "changeAccountBtn"
+                class="sendBtn"
+                type = "button"
+                aria-label = "Change Account Button"
+                title = "Change Account"
+                onclick = "location.href='accountPage.html'">
+                Change Account</button>
 
-        <button
-            id = "changeAccountBtn"
-            class="sendBtn"
-            type = "button"
-            aria-label = "Change Account Button"
-            title = "Change Account"
-            onclick = "location.href='accountPage.html'">
-            Change Account</button>
+            <button
+                id = "createSong"
+                class="create-btn"
+                aria-label = "Create Song Button"
+                title = "Create Song">
+                Create Song + 
+            </button>
 
-        <input id="songTitle" type="text" placeholder="" style="display: none;">
+            <input 
+                id="songTitle" 
+                type="text" 
+                placeholder="" 
+                style="display: none;">
+        </div>
+
 
     <!-- The Song Boxes -->
-    <div class = "toolBar" id="toolBar">
-        <!-- create song button -->
-        <button
-        id = "createSong"
-        aria-label = "Create Song Button"
-        title = "Create Song"
-        style="background-color: hsl(110, 86%, 30%);">
-        Create Song + 
-        </button>
+    <div class = "songBoxContainer" id="songBoxContainer">
 
         <div class="songBox" id="songBox"></div>
+  
     </div>
 
         <script src="../../jsFiles/getUserinfo.js"></script>
@@ -73,7 +82,6 @@
         <script src="../../jsFiles/account/openProject.js"></script>
         <script src="../../jsFiles/account/createProject.js"></script>
         <script src="../../jsFiles/account/deleteProject.js"></script>
-        <script src="../../jsFiles/exportProject.js"></script>
         <script src="../../jsFiles/account/changeSongName.js"></script>
     </body>
 </html>

@@ -4,13 +4,17 @@ SRCS      := server.cpp greeter.cpp register.cpp login.cpp changeUserPass.cpp de
 OBJS      := $(addprefix $(BUILD_DIR)/, $(SRCS:.cpp=.o))
 DEPS      := $(OBJS:.o=.d)
 TARGET    := compiled
+PORT      := 18080
+URL       := http://localhost:$(PORT)/
 
 UNAME := $(shell uname -s)
 
 ifeq ($(UNAME),Darwin)
+    OPEN     := open
     CXXFLAGS := -std=c++20 -I$(SRC_DIR) -DASIO_NO_DEPRECATED=0 -I/opt/homebrew/include
     LDFLAGS  := -L/opt/homebrew/lib -L/opt/homebrew/opt/libpq/lib
 else
+    OPEN     := explorer.exe
     CXXFLAGS := -std=c++17 -I$(SRC_DIR)
     LDFLAGS  :=
 endif
@@ -30,6 +34,15 @@ $(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp
 clean:
 	rm -rf $(BUILD_DIR) $(TARGET)
 
-.PHONY: clean
+test: 
+	make
+	./$(TARGET)
+
+run: $(TARGET)
+	./$(TARGET)
+	@echo "Opening $(OPEN) $(URL)"
+	@(sleep 1 && $(OPEN) $(URL)) &
+
+.PHONY: clean run
 
 -include $(DEPS)

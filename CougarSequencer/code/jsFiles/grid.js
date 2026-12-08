@@ -107,6 +107,8 @@ document.getElementById("clearBtn").addEventListener('click', async () => {
         }   
     }
 
+    clearButton();
+
     volumeInput.value = 50;
     UpdateVolume();
 });

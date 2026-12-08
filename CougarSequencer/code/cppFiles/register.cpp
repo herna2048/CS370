@@ -60,3 +60,36 @@ string registerUser(const string& username, const string& password, user& u, pqx
         return "error";
     }
 }
+
+
+//fuction to register with Google register
+string registerGoogleUser(const string& googleSub, user& u, pqxx::connection& conn) {
+    try{
+        pqxx::work txn(conn);
+
+        //Check if google account is already registered
+        auto result = exec_p(txn, 
+        "INSERT INTO users (user_name, google_sub, projectCounter) VALUES ($1, $2, $3) RETURNING id",
+        u.getUsername(), googleSub, 0
+        );
+
+        u.setId(stoi(result[0][0].c_str()));
+        u.setCounter(0);
+
+        txn.commit();
+
+        return "success";
+    }
+    catch (const pqxx::unique_violation& e) { // this is if it wasn't a valid username and it was already taken
+        cerr << "[DB WARNING] Unique constraint violation: " << e.what() << endl;
+        u.setId(1);
+        u.setUsername("guestUser");
+        u.setCounter(1);
+        return "This user name is already taken. Please try again";
+    }
+    //Handle error and account could not be made, try fails. 
+    catch (const exception& e) {
+        cerr << "[DB ERROR] Google registration failed: " << e.what() << endl;
+        return "error";
+    }
+}

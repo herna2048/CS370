@@ -30,7 +30,6 @@ string generate_salt(){
 string hash_password(const string& password, const string& salt) {
     hash<string> hash; 
 
-    int hash_len = 32; 
     int iteratives = 2000; //Number of times hash was run
     string iter = salt + password; //current iteration of the hashed password
   

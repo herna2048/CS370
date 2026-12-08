@@ -9,5 +9,5 @@
         body: JSON.stringify({ username: "guestUser", id: 1, count: 1})
       });
 
-       window.location.replace("../../htmlFiles/homePage.html");
+       window.location.replace("/homePage.html");
     });

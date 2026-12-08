@@ -8,6 +8,7 @@ CREATE TABLE IF NOT EXISTS users (
     user_name TEXT NOT NULL,
     pass_word TEXT,
     salt TEXT,
+    google_sub TEXT,
     projectCounter INT NOT NULL,
     CONSTRAINT uq_users_user_name UNIQUE (user_name)
 );

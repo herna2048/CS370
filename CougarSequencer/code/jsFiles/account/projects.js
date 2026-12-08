@@ -1,6 +1,6 @@
 const u = user.load();
 const songTitle = document.getElementById("songTitle");  
-const toolBar = document.getElementById("toolBar");
+
 let songNames;
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -25,15 +25,19 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 
 function createSong(counter, songName) {
+    const songBoxContainer= document.getElementById('songBoxContainer');
     const songBox= document.getElementById('songBox');
     songBox.classList.add("cell");
 
-    // Song Boxes
-    const iframe = document.createElement('iframe');
-    iframe.id = songName;
-    iframe.classList.add("songBox");
-    iframe.width = "100%"; 
-    iframe.height = "200";
+    songBoxContainer.height = counter * 600;
+    songBox.height = counter * 600;
+
+    // songBox.style.display = "fixed";
+    // songBox.style.padding = "10px";
+    // songBox.style.gap = "10px";
+    // songBox.style.alignSelf = "center";
+
+    //Song Boxes
 
     const header = document.createElement('h2');
     header.id ="song_name";
@@ -62,15 +66,15 @@ function createSong(counter, songName) {
     const optionButton = document.createElement('button');
     optionButton.id = "optionButton"; //sets the ID of selectButton
     optionButton.setAttribute("aria-label", "Option Button");
-    optionButton.title = "Option Song"; //hover text
-    optionButton.innerText = "...";
+    optionButton.title = "Rename"; //hover text
+    optionButton.innerText = "Rename";
 
     optionButton.addEventListener('click', async () => {
         changeSongName(songName);
     });
 
-    songBox.append(iframe, header,selectButton, deleteButton, optionButton);
-    toolBar.appendChild(songBox);
+    songBox.append(header,selectButton, deleteButton, optionButton);
+    songBoxContainer.appendChild(songBox);
 }
 
 document.getElementById("createSong").addEventListener('click', async () => {

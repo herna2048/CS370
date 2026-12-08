@@ -33,7 +33,7 @@ document.getElementById('deleteUserBtn').addEventListener('click', async () => {
                 project.clear();
                 Grid.clear();
                 instrument.clear();
-                window.location.replace("../../htmlFiles/homePage.html");
+                window.location.replace("/homePage.html");
             }
             else {
                 console.log("HERE");
