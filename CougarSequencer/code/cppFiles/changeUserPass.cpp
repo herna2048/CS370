@@ -29,9 +29,7 @@ string changeUserPass(const string& choice, const string& answer, user& u, pqxx:
         
         string sql = "UPDATE users SET " + choice + " = $1 WHERE user_name = $2";
 
-        pqxx::result r = txn.exec_params(sql,
-        column, u.getUsername()
-        );
+        pqxx::result r = execParams(txn, sql, column, u.getUsername());
 
         if (r.affected_rows() == 0) return "Update failed: no matching user";
         

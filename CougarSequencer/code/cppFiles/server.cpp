@@ -221,7 +221,7 @@ CROW_ROUTE(app, "/api/deleteUser").methods(crow::HTTPMethod::DELETE)
 
 // the PUT for when you request to submit data for the database to select the username to see if it has a corresponding password
 CROW_ROUTE(app, "/api/logOut").methods(crow::HTTPMethod::PUT)
-([&conn, &u](const crow::request& req) {
+([&u](const crow::request& req) {
     auto body = crow::json::load(req.body);
 
     u.setUsername(body["username"].s());
@@ -356,7 +356,7 @@ CROW_ROUTE(app, "/api/deleteProject").methods(crow::HTTPMethod::DELETE)
 
 // the POST for when you request to submit data for the database to select the username to see if it has a corresponding password
 CROW_ROUTE(app, "/api/getSongName").methods(crow::HTTPMethod::POST)
-([&conn, &u](const crow::request& req) {
+([&conn](const crow::request& req) {
     auto body = crow::json::load(req.body);
     // check to see if there is a body and it contains what we had sent over in the js
     if (!body || !body.has("id")) {

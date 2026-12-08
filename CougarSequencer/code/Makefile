@@ -31,18 +31,47 @@ $(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp
 	@mkdir -p $(BUILD_DIR)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
+# make download -> installs libpqxx, nlohmann-json, libcurl (and a compiler)
+download:
+ifeq ($(UNAME),Darwin)
+	@command -v brew >/dev/null || { echo "Install Homebrew first: https://brew.sh"; exit 1; }
+	brew install libpqxx nlohmann-json curl pkg-config
+else ifneq ($(shell command -v apt-get 2>/dev/null),)
+	sudo apt-get update
+	sudo apt-get install -y build-essential pkg-config libpqxx-dev nlohmann-json3-dev libcurl4-openssl-dev
+else ifneq ($(shell command -v dnf 2>/dev/null),)
+	sudo dnf install -y gcc-c++ pkgconf-pkg-config libpqxx-devel json-devel libcurl-devel
+else ifneq ($(shell command -v pacman 2>/dev/null),)
+	sudo pacman -S --needed --noconfirm base-devel pkgconf libpqxx nlohmann-json curl
+else
+	@echo "Unsupported system: install libpqxx, nlohmann-json, and libcurl manually."; exit 1
+endif
+
+# # make download-postgres
+# download-postgres:
+# ifeq ($(UNAME),Darwin)
+# 	brew install postgresql@16
+# 	brew services start postgresql@16
+# else ifneq ($(shell command -v apt-get 2>/dev/null),)
+# 	sudo apt-get install -y postgresql postgresql-contrib
+# 	sudo service postgresql start || sudo systemctl start postgresql
+# else ifneq ($(shell command -v dnf 2>/dev/null),)
+# 	sudo dnf install -y postgresql-server postgresql-contrib
+# else
+# 	sudo pacman -S --needed --noconfirm postgresql
+# endif
+
 clean:
 	rm -rf $(BUILD_DIR) $(TARGET)
 
-test: 
-	make
+test: $(TARGET)
 	./$(TARGET)
 
 run: $(TARGET)
-	./$(TARGET)
 	@echo "Opening $(OPEN) $(URL)"
 	@(sleep 1 && $(OPEN) $(URL)) &
+	./$(TARGET)
 
-.PHONY: clean run
+.PHONY: clean run test download #download-postgres
 
 -include $(DEPS)
