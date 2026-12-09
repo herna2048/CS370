@@ -7,7 +7,7 @@
 
 #include "../hFiles/crow_all.h" // API
 #include "../hFiles/userId.h"
-#include "../hFiles/dbLogin.h"
+// #include "../hFiles/dbLogin.h" local login
 #include "../hFiles/greeter.h"
 #include "../hFiles/account/register.h"
 #include "../hFiles/account/login.h"
@@ -37,8 +37,9 @@ struct CORSRules {
 
 int main() {
 
-// Connect to the PostGreSQL server 
-string connStr = dbLogin();
+// Connect to the PostGreSQL server either locally or through web
+// string connStr = dbLogin(); 
+string connStr ="postgresql://neondb_owner:npg_VAD7WHke6fCg@ep-tiny-meadow-bfkybjv7-pooler.c-5.us-west-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require";
 user u(1, "guestUser", 1);
   
 try {
