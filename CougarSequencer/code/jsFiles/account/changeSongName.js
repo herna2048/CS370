@@ -17,7 +17,7 @@ async function changeSongName(old_song_name) {
             // if the project can save, they can move onto the grid.html, else they are sent the error message and try again
             if (data.changeProject != "success") 
                 document.getElementById("response").innerText = (data.changeProject);
-            else
+            else 
                 location.reload();
 
             document.getElementById("songTitle").style.display="none";

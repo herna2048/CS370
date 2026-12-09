@@ -20,5 +20,5 @@ async function createProject(song_name){
     window.location.href = "/account/accountCreateSong.html";
   }
   else
-    console.log(data.createProject);
+    document.getElementById("response").innerText = (data.createProject);
 }

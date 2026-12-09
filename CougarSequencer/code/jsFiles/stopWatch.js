@@ -9,7 +9,6 @@ loc = 1;
 const display = document.getElementById("display"); // get the display
 let updateTimer = null, updateTempoMeter = null;
 let startTime = 0, elapsedTime = 0, seconds = 0, minutes = 0;
-let single = false;
 let runningSingle = false;
 let runningAll = false;
 
@@ -68,6 +67,10 @@ document.getElementById('playAllBtn').addEventListener('click', async () => {
 document.getElementById('pauseAllBtn').addEventListener('click', () => {
     pauseAll();
     Tone.getTransport().pause();// Pause the transport
+});
+
+document.getElementById('startFromZero').addEventListener('click', () => {
+    reset();
 });
 
 function changeBpm() {
@@ -157,6 +160,7 @@ function reset(){
     // clear the timer and set everything back to zero
     clearInterval(updateTimer);
     clearInterval(updateTempoMeter);
+    Tone.getTransport().stop();
     loc = 1, startTime = 0, elapsedTime = 0, seconds = 0, minutes = 0, currentStep = 0;
     runningSingle = false;
     runningAll = false;
@@ -202,18 +206,8 @@ function updateTime(){
         seconds = String(seconds).padStart(2, "0");
         
         display.textContent = `${minutes}:${seconds}`;
-        
-        if(runningSingle)
-            single = true;
-        else
-            single = false;
 
         reset();
-
-        if(single)
-            document.getElementById('playBtn').dispatchEvent(new Event("click"));
-        else 
-            document.getElementById('playAllBtn').dispatchEvent(new Event("click"));
     }
 }
 
@@ -225,16 +219,6 @@ function updateTempo(){
     else{
         tempoMeter.style.justifySelf = `end`;
 
-        if(runningSingle)
-            single = true;
-        else
-            single = false;
-
         reset();
-
-        if(single)
-            document.getElementById('playBtn').dispatchEvent(new Event("click"));
-        else 
-            document.getElementById('playAllBtn').dispatchEvent(new Event("click"));
     }
 }
