@@ -86,7 +86,7 @@
         /* For Song Manager */
         .songBoxContainer{
             display: flex;
-            /* flex-direction: column; */
+            flex-direction: column;
             
             color: hsl(0, 0%, 100%);
             width: 250px;
@@ -99,7 +99,7 @@
        
          .songBox{
             width:250px;
-            border: 3px solid hsl(0, 0%, 100%);
+            /* border: 3px solid hsl(0, 0%, 100%); */
             /* margin-right: 15px; */
             margin-bottom: 15px;
             /* display: inline-block; */
@@ -132,7 +132,7 @@
             align-items: left;
             gap: 15px;
             position: absolute;
-            right: 265px;
+            right: 300px;
             top: 300px;
         }
 

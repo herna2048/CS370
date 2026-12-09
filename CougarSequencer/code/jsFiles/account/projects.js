@@ -25,25 +25,29 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 
 function createSong(counter, songName) {
-    const songBoxContainer= document.getElementById('songBoxContainer');
-    const songBox= document.getElementById('songBox');
+    const songBoxContainer= document.getElementById("songBoxContainer");
+    const songBox= document.getElementById("songBox");
     songBox.classList.add("cell");
 
     songBoxContainer.height = counter * 600;
+    // songBoxContainer.style.display = "flex";
+    // songBoxContainer.style.alignSelf = "row";
+
     songBox.height = counter * 600;
 
-    // songBox.style.display = "fixed";
-    // songBox.style.padding = "10px";
-    // songBox.style.gap = "10px";
-    // songBox.style.alignSelf = "center";
+    songBox.style.display = "fixed";
+    songBox.style.padding = "10px";
+    songBox.style.gap = "10px";
+    songBox.style.alignSelf = "column"; 
+    
 
     //Song Boxes
 
-    const header = document.createElement('h2');
+    const header = document.createElement("h2");
     header.id ="song_name";
     header.innerText = songName;
     
-    const selectButton = document.createElement('button');
+    const selectButton = document.createElement("button");
     selectButton.id = "selectSong"; //sets the ID of selectButton
     selectButton.setAttribute("aria-label", "Select Song Button");
     selectButton.title = "Select Song"; //hover text
@@ -53,7 +57,7 @@ function createSong(counter, songName) {
         openProject(songName);
     });
 
-    const deleteButton = document.createElement('button');
+    const deleteButton = document.createElement("button");
     deleteButton.id ="deleteProjectBtn";
     deleteButton.setAttribute("aria-label", "Delete Song Button");
     deleteButton.title = "Delete Song";
@@ -63,7 +67,7 @@ function createSong(counter, songName) {
         deleteProject(songName);
     });
 
-    const optionButton = document.createElement('button');
+    const optionButton = document.createElement("button");
     optionButton.id = "optionButton"; //sets the ID of selectButton
     optionButton.setAttribute("aria-label", "Option Button");
     optionButton.title = "Rename"; //hover text

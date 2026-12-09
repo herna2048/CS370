@@ -10,6 +10,12 @@ document.getElementById('deleteUserBtn').addEventListener('click', async () => {
     document.getElementById("loginBtn").addEventListener('click', async () => {
         const username = document.getElementById('username').value;
         const password = document.getElementById('password').value;
+        const u = user.load();
+
+        if(username != u.username){
+            document.getElementById("response").innerText = "Not your username";
+            return;
+        }
 
     // connect with the C++ specific function for the POST request and push in the specific parameters
         const response1 = await fetch('http://localhost:18080/api/login', {
@@ -36,12 +42,11 @@ document.getElementById('deleteUserBtn').addEventListener('click', async () => {
                 window.location.replace("/homePage.html");
             }
             else {
-                console.log("HERE");
                 console.log(data2.deleteProject);
             }
         }
         else
-            document.getElementById('loginOutput').innerText = data1.login;
+            document.getElementById('response').innerText = data1.login;
             
         }); 
 });
