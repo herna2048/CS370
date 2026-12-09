@@ -22,7 +22,7 @@ const piano = new instrument(
     pV, 
     ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'],
     24, 
-    24,
+    75,
     {
     'C4': 'C4.mp3',
     'D#4': 'Ds4.mp3',
@@ -45,7 +45,7 @@ const bass = new instrument(
     bV, 
     ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'],
     24, 
-    24,
+    75,
     {
         'E1': 'E1.mp3',
         'G1': 'G1.mp3',
@@ -72,7 +72,7 @@ const drums = new instrument(
     dV, 
     ['Bass Drum', 'Snare', 'Floor Toms', 'Tom-Tom', 'Ride', 'Hi-Hat', 'Crash'],
     7, 
-    24,
+    75,
     {
     'Bass Drum': 'kick.mp3',
     'Snare': 'snare.mp3',

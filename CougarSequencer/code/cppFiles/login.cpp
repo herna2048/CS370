@@ -20,6 +20,9 @@ string loginUser(const string& username, const string& password, user& u, pqxx::
         username
         );
 
+        if(result.empty())
+            throw invalid_argument("This user does not exist!");
+
         //pulls salt from database
         auto result2 = exec_p(txn,
         "SELECT salt FROM users WHERE user_name = $1",
@@ -34,6 +37,7 @@ string loginUser(const string& username, const string& password, user& u, pqxx::
             return "This username is not valid. Please try again.";
 
         // check to see if the password corresponds with the username they selected
+
         if (verify == result[0][0].c_str()){
             auto id = exec_p(txn,
             "SELECT id FROM users WHERE user_name = $1",

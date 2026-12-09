@@ -22,6 +22,11 @@ endif
 CXXFLAGS += -Wall -Wextra -MMD -MP
 LDLIBS   := -lpqxx -lpq -lpthread -lcurl
 
+ifdef DEBUG
+    CXXFLAGS += -g -O0 -fsanitize=address,undefined
+    LDFLAGS  += -fsanitize=address,undefined
+endif
+
 # Link step: .o files -> executable
 $(TARGET): $(OBJS)
 	$(CXX) $(OBJS) $(LDFLAGS) $(LDLIBS) -o $@
