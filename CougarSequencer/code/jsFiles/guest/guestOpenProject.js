@@ -15,7 +15,7 @@ document.getElementById('selectSong').addEventListener('click', async () => {
   if (data.openProject === "success") {
     const proj = new project(data["bpm"], data.grids, song_name, data.id);
     proj.save();
-    loadProject();
+    loadProject(proj);
      window.location.replace("/guest/guestCreateSong.html");
   }
   else

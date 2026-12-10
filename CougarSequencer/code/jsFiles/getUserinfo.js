@@ -105,6 +105,7 @@ class instrument {
 
     save(name) {
         sessionStorage.setItem(`${name}`, JSON.stringify({
+            instruName: this.instruName,
             volume: this.volume,
             scaleNotes: this.scaleNotes,
             row: this.row,

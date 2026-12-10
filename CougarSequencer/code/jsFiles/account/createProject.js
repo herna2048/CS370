@@ -17,6 +17,7 @@ async function createProject(song_name){
     proj.save();
     u.counter = u.counter + 1;
     u.save();
+    loadProject(proj);
     window.location.href = "/account/accountCreateSong.html";
   }
   else

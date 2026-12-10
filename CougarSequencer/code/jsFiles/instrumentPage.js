@@ -1,16 +1,43 @@
-function loadProject() {
-    const proj = project.load();
-    const allGrid = proj.grid;
+function loadProject(proj) {
+    console.log(proj);
+    console.log(proj.grid);
+    console.log(proj.grid.Piano);
 
-    const pG = allGrid.Piano;
+    if(proj.grid == []) {
+        proj.grid = 
+        {
+        "Bass": {
+            "notes": {
+            "1": [], "2": [], "3": [], "4": [], "5": [], "6": [], "7": [], "8": [], "9": [], "10": [], "11": [], "12": [],
+            "13": [], "14": [], "15": [], "16": [], "17": [], "18": [], "19": [], "20": [], "21": [], "22": [], "23": [], "24": []
+            },
+            "volume": 50
+        },
+        "Drums": {
+            "notes": {
+            "1": [], "2": [], "3": [], "4": [], "5": [], "6": [], "7": []
+            },
+            "volume": 50
+        },
+        "Piano": {
+            "notes": {
+            "1": [], "2": [], "3": [], "4": [], "5": [], "6": [], "7": [], "8": [], "9": [], "10": [], "11": [], "12": [],
+            "13": [], "14": [], "15": [], "16": [], "17": [], "18": [], "19": [], "20": [], "21": [], "22": [], "23": [], "24": []
+            },
+            "volume": 50
+        }
+        }
+    }
+
+    const pG = proj.grid.Piano;
     const pianoGrid = new Grid("Piano", pG);
     pianoGrid.save("Piano");
 
-    const dG = allGrid.Drums;
+    const dG = proj.grid.Drums;
     const drumsGrid = new Grid("Drums", dG);
     drumsGrid.save("Drums");
 
-    const bG = allGrid.Bass;
+    const bG = proj.grid.Bass;
     const bassGrid = new Grid("Bass", bG);
     bassGrid.save("Bass");
 

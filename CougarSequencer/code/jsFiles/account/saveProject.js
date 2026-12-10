@@ -25,9 +25,13 @@
       const data = await response.json();
     // if the project can save, they can move onto the grid.html, else they are sent the error message and try again
       if (data.saveProject === "success") {
-        project.load();
-        Grid.clear();
-        instrument.clear();
+        project.clear();
+        Grid.clear("PianoGrid");
+        Grid.clear("DrumsGrid");
+        Grid.clear("BassGrid");
+        instrument.clear("Piano");
+        instrument.clear("Drums");
+        instrument.clear("Bass");
         window.location.href = "/account/songManager.html";
       }
       else
