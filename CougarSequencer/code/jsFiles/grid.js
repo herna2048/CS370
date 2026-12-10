@@ -8,6 +8,10 @@ const bpmInput = document.getElementById('bpmNum');
 const instru = instrument.load(document.getElementById("sequencer-title").innerText);
 const col = instru.col;
 const row = instru.row;
+
+if(col == 0 || row == 0)
+    history.back();
+
 const scaleNotes = instru.scaleNotes;
 volumeInput.value = instru.volume;
 instru.instruName = document.getElementById("sequencer-title").innerText;
