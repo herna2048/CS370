@@ -35,7 +35,7 @@ document.getElementById("exportProject").addEventListener('click', async () => {
              if(!inst|| !inst.row || !inst.sample || Object.keys(inst.sample).length===0) return null; // Skip if the instrument object is not valid or has no row property
             const vol = new Tone.Volume(Tone.gainToDb((inst.volume ?? 100) /100)).toDestination(); // Create a volume node for the instrument
             const labels = name === "Drums" 
-                ? [...inst.scaleNotes].reverse()
+                ? [...inst.scaleNotes]
                 :Array.from({length: inst.row}, (_, i) =>
                      `${inst.scaleNotes[i % inst.scaleNotes.length]}${name === "Bass" ? 1 + Math.floor(i / inst.scaleNotes.length) : 4 + Math.floor(i / inst.scaleNotes.length)}`
                 ).reverse(); // Generate the labels for the instrument based on its scale notes and row count

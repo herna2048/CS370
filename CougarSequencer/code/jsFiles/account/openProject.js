@@ -41,6 +41,7 @@ async function openProject(song_name) {
     instrument.clear();
     const proj = new project(data["bpm"], data.grids, song_name, data.id);
     proj.save();
+    loadProject();
     window.location.href = "/account/accountCreateSong.html";
   }
   else

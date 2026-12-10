@@ -35,11 +35,12 @@ struct CORSRules {
     }
 };
 
+string connStr = "postgresql://postgres.zvwugmuogzjfvtmgyzvv:CoolUser1Secretpassword123@aws-2-us-east-1.pooler.supabase.com:6543/postgres";
+
 int main() {
 
 // Connect to the PostGreSQL server either locally or through web
 // string connStr = dbLogin(); 
-string connStr = "postgresql://neondb_owner:npg_VAD7WHke6fCg@ep-tiny-meadow-bfkybjv7-pooler.c-5.us-west-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require";
 user u(1, "guestUser", 1);
   
 try {
@@ -392,7 +393,11 @@ CROW_ROUTE(app, "/<path>").methods(crow::HTTPMethod::OPTIONS)
 app.port(18080).run();
 
 // if the connection isn't valid
-} catch (const std::exception &e) {
+}
+catch (const pqxx::broken_connection&) {
+    pqxx::connection conn(connStr);   // reconnect, then retry the query
+}
+catch (const std::exception &e) {
 cerr << e.what() << endl;
 return 1;
 }

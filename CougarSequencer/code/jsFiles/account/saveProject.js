@@ -7,13 +7,13 @@
       const b = instrument.load("Bass");
       const d = instrument.load("Drums");
 
-      pianoGrid.instruProp = `{"volume": ${p.volume}, "notes": ${JSON.stringify(p.notes)}}`;
-      bassGrid.instruProp = `{"volume": ${b.volume}, "notes": ${JSON.stringify(b.notes)}}`;
-      drumsGrid.instruProp = `{"volume": ${d.volume}, "notes": ${JSON.stringify(d.notes)}}`;
+      const pianoGrid = `{"volume": ${p.volume}, "notes": ${JSON.stringify(p.notes)}}`;
+      const bassGrid = `{"volume": ${b.volume}, "notes": ${JSON.stringify(b.notes)}}`;
+      const drumsGrid = `{"volume": ${d.volume}, "notes": ${JSON.stringify(d.notes)}}`;
 
-      proj.grid = `{"Piano": ${JSON.stringify(JSON.parse(pianoGrid.instruProp))}, 
-                    "Bass": ${JSON.stringify(JSON.parse(bassGrid.instruProp))}, 
-                    "Drums": ${JSON.stringify(JSON.parse(drumsGrid.instruProp))}}`;
+      proj.grid = `{"Piano": ${JSON.stringify(JSON.parse(pianoGrid))}, 
+                    "Bass": ${JSON.stringify(JSON.parse(bassGrid))}, 
+                    "Drums": ${JSON.stringify(JSON.parse(drumsGrid))}}`;
 
     // connect with the C++ specific function for the POST request and push in the specific parameters
       const response = await fetch('http://localhost:18080/api/saveProject', {

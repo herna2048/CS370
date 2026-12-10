@@ -1,5 +1,5 @@
 // POST function: send a request to the server.cpp 
-document.addEventListener("DOMContentLoaded", async () => {
+document.getElementById('selectSong').addEventListener('click', async () => {
 // make the html values into valid js values
   const song_name = 'Guest';
 
@@ -13,12 +13,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   const data = await response.json();
 // if the project can open, they can move onto the grid.html, else they are sent the error message and try again
   if (data.openProject === "success") {
-    project.load();
-    Grid.clear();
-    instrument.clear();
     const proj = new project(data["bpm"], data.grids, song_name, data.id);
-    console.log(proj);
     proj.save();
+    loadProject();
+     window.location.replace("/guest/guestCreateSong.html");
   }
   else
     console.log(data.openProject);

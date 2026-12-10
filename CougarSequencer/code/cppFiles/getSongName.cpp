@@ -22,7 +22,7 @@ string getSongName(const int& id, vector<string>& songNames, pqxx::connection& c
 
         // check to see if the user name exists
         if (songs.empty() or songs.size() == 0)
-            return "This id is not valid. Please try again.";
+            return "Edit, Delete or Create Songs here!.";
 
         for (const auto& s : songs)
             songNames.push_back(s["song_name"].as<string>());

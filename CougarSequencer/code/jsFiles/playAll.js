@@ -27,7 +27,7 @@ const bgLoaded={};// Object to track the loading status of background samplers
 
 function getBgInstrumentNotes(instObj, name) {
     if(!instObj || !instObj.scaleNotes?.length) return []; // Return an empty array if the instrument object is not valid or has no scale notes
-    if(name === "Drums") return [...instObj.scaleNotes].reverse(); // For Drums, return the scale notes in reverse order
+    if(name === "Drums") return [...instObj.scaleNotes]; // For Drums, return the scale notes in reverse order
 
     const notes=[]; // Array to hold the generated notes
     const startOctave=name === "Bass" ? 1 : 4; // Determine the starting octave based on the instrument name

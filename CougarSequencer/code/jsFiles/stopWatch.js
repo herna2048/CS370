@@ -161,7 +161,7 @@ function reset(){
     clearInterval(updateTimer);
     clearInterval(updateTempoMeter);
     Tone.getTransport().stop();
-    loc = 1, startTime = 0, elapsedTime = 0, seconds = 0, minutes = 0, currentStep = 0;
+    loc = 1, startTime = 0, elapsedTime = 0, seconds = 0, minutes = 0, currentStep = 0, bgStep = 0;
     runningSingle = false;
     runningAll = false;
     display.textContent = "00:00";

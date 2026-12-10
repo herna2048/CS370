@@ -24,7 +24,7 @@ if (!config) {
     throw new Error(`No sample configuration found for instrument: ${instru.instruName}`);
 }
 let instruSample; // Declare instruSample in the outer scope
-const drumVolume = new Tone.Volume(0).toDestination();
+
 
 
 
@@ -33,6 +33,14 @@ if (activeName === "Drums") {
         urls: instru.sample,
         baseUrl: config.baseUrl,
         onload: () => {
+            ["Tom-Tom", "Floor Toms", "Snare", "Hi-Hat", "Bass Drum"].forEach(drum =>{
+
+                if(instruSample.has(drum)) {
+                    
+                    instruSample.player(drum).toDestination();
+                }
+            });
+
             const ridePlayer = instruSample.player('Ride');
             ridePlayer.playbackRate=0.85;
             const rideFilter =new Tone.Filter({
@@ -58,14 +66,6 @@ if (activeName === "Drums") {
 
             crashPlayer.chain(crashFilter, crashDistortion);
 
-            ["Bass Drum", "Hi-Hat", "Snare", "Floor Toms", "Tom-Tom"].forEach(drum =>{
-
-                if(instruSample.has(drum)) {
-                    
-                    instruSample.player(drum).toDestination();
-                }
-           });
-        
             isLoaded = true;
             console.log(`${instru.instruName} loaded successfully`);
         }
@@ -102,9 +102,9 @@ if (activeName === "Drums") {
 function UpdateVolume() {
     const val=Number(volumeInput.value);
     if(val==0){
-        Tone.getDestination().mute;
+        Tone.getDestination().volume.value =- Infinity;
     } else {
-        Tone.getDestination().volume.value=Tone.gainToDb(val/100); // Convert gain to decibels
+        Tone.getDestination().volume.value = Tone.gainToDb(val/100); // Convert gain to decibels
     }
     instru.volume = val;
     instru.save(instru.instruName);

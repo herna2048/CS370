@@ -12,6 +12,8 @@ const scaleNotes = instru.scaleNotes;
 volumeInput.value = instru.volume;
 instru.instruName = document.getElementById("sequencer-title").innerText;
 
+console.log(instru);
+
 grid.style.position = 'relative';
 
 let isLoaded = false; // Flag to track if the piano sampler is loaded
@@ -35,9 +37,8 @@ if (titleName === "Drums") {
         const currentOctave= startOctave + octaveOffset;
         generatedNotes.push(`${scaleNotes[noteIndex]}${currentOctave}`);
     }
+    generatedNotes.reverse(); /*so that the highest note is at the top*/
 }
-
-generatedNotes.reverse(); /*so that the highest note is at the top*/
 
 generatedNotes.forEach(noteName=> {
     const labelNode=document.createElement('div');
