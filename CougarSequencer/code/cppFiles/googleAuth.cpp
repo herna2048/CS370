@@ -124,8 +124,7 @@ bool verifyGoogleToken(const string& credential, string& googleSub, user& u) {
     curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &responseCode);
     curl_easy_cleanup(curl);  // Release CURL resources.
 
-    // Reject failed requests or unsuccessful HTTP responses.
-    // Reject failed requests or unsuccessful HTTP responses.
+    // Reject failed requests or unsuccessful HTTP responses
     if (result != CURLE_OK || responseCode != 200) {
         cerr << "Google request error: " << curl_easy_strerror(result) << endl;
         cerr << "Google HTTP response code: " << responseCode << endl;
